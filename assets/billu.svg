@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="bill" viewBox="0 0 140 42" fill="currentColor" aria-hidden="true">
+  <g transform="translate(9 3) skewX(-13)" fill-rule="evenodd">
+    <path d="M0 0H20Q32 0 32 9Q32 15 26 17Q33 19 33 26Q33 36 20 36H0ZM11 8V14H17A3 3 0 0 0 17 8ZM11 21V28H18A3.5 3.5 0 0 0 18 21Z"/>
+    <path d="M34 0H45V36H34Z M47 0H58V27H71V36H47Z M72 0H83V27H96V36H72Z M94 0H105V21Q105 28 110 28Q115 28 115 21V0H126V21Q126 37 110 37Q94 37 94 21Z"/>
+  </g>
+  <path class="mark-accent" fill="#d4fc19" d="M130 30H140L138 39H128Z"/>
+</svg>
