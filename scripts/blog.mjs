@@ -31,6 +31,7 @@ export function buildBlog() {
     .map((name) => readFileSync('src/styles/' + name + '.css', 'utf8'))
     .join('\n')
   writeFileSync('dist/journal.css', css)
+  cpSync('src/blog/feed.js', 'dist/feed.js')
   cpSync('src/blog/client.js', 'dist/journal.js')
   writeFileSync('dist/blog/index.html', listing(posts))
   for (const post of posts) {

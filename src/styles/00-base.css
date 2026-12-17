@@ -150,8 +150,18 @@ svg {
   color: var(--forest);
 }
 .bill {
-  width: clamp(97px, 8.1vw, 180px);
-  overflow: visible;
+  width: clamp(121px, 10vw, 206px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bill .brand-symbol {
+  width: 22%;
+  flex: none;
+}
+.bill .brand-word {
+  width: 73%;
+  flex: none;
 }
 .mark-accent {
   fill: var(--lime);

@@ -12,7 +12,7 @@ Edit the source and run `npm run build` from this folder. Changes under `dist` a
 
 ### Replace the logo
 
-Replace [assets/billu.svg](assets/billu.svg) with a standalone SVG. Keep `class="bill"` on the outer SVG, set a tight `viewBox` and omit fixed dimensions. Use `fill="currentColor"` for shapes that should switch between dark and light backgrounds. A path with `class="mark-accent"` uses the site’s lime. Use a trusted static SVG without scripts, external references or embedded styles. The build inlines this file into the loading screen, header, footer and arcade. The tab icon is [assets/favicon.svg](assets/favicon.svg). The loading screen also displays BILLGATES in [home.mjs](src/sections/home.mjs).
+[symbol.svg](assets/symbol.svg) and [billu.svg](assets/billu.svg) are separate transparent vector assets. The loader introduces the symbol before revealing the wordmark. Both are inlined in the site, blog and arcade navigation. Keep the SVG classes and view boxes when updating the paths. [favicon.svg](assets/favicon.svg) uses the symbol alone.
 
 ### Edit profiles and personal information
 

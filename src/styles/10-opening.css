@@ -12,31 +12,43 @@
   z-index: 15;
   animation: peel 0.72s 1.19s var(--ease) both;
 }
-.intro-brand {
-  font-size: 8vw;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.26em;
-  overflow: hidden;
-}
 .intro-brand .bill {
-  width: 3em;
-  animation: arrive 0.78s var(--ease) both;
+  width: min(64vw, 55svh, 510px);
+  color: var(--paper);
 }
-.intro-brand strong {
-  font-stretch: 93%;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  font-size: 1.14em;
-  transform: skewX(-12deg);
-  animation: arrive 0.8s 0.2s var(--ease) both;
-  padding-right: 0.12em;
+.intro-brand .brand-symbol {
+  animation: open-aperture 0.94s both;
 }
-.intro-brand span {
-  font: 400 1.1em/1 var(--sans);
-  color: var(--lime);
-  animation: arrive 0.8s 0.1s var(--ease) both;
+.intro-brand .brand-word {
+  animation: set-wordmark 0.61s 0.5s var(--ease) both;
+}
+@keyframes open-aperture {
+  0% {
+    transform: translateX(177.27%) scale(0.52) rotate(-74deg);
+    opacity: 0;
+    animation-timing-function: var(--ease);
+  }
+  40%,
+  50% {
+    transform: translateX(177.27%) scale(1) rotate(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.52, 0.02, 0.13, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes set-wordmark {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: -6% 0;
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    translate: 0;
+    opacity: 1;
+  }
 }
 @keyframes peel {
   0% {
@@ -257,7 +269,7 @@
     padding-block: calc(var(--edge) - 6px);
   }
   .bar .bill {
-    width: 90px;
+    width: 108px;
   }
   html:not(.menu-on) .bar {
     position: static;

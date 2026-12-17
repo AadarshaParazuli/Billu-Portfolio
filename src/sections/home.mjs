@@ -35,7 +35,7 @@ const nav = (menu = false) =>
 export const header = `
 <a class="skip" href="#about">Skip introduction</a>
 <div class="intro" aria-hidden="true">
-  <div class="intro-brand">${mark} <span>/</span> <strong>BILLGATES</strong></div>
+  <div class="intro-brand">${mark}</div>
 </div>
 <header class="bar">
   <a href="#home" class="logo" aria-label="Billu, home">${mark}</a>

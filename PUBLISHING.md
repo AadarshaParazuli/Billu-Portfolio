@@ -6,7 +6,7 @@ The [article archive](https://aadarshaparazuli.github.io/Billu-Portfolio/blog/) 
 
 1. Upload a landscape JPG, PNG or WebP to [assets/articles](https://github.com/AadarshaParazuli/Billu-Portfolio/tree/main/assets/articles) using **Add file → Upload files**. Commit to `main`. Use a short lowercase filename and no spaces. You can skip this step and omit `image` and `alt` to use the existing portrait.
 2. Open [articles](https://github.com/AadarshaParazuli/Billu-Portfolio/tree/main/articles) and select **Add file → Create new file**. Name it with lowercase letters, numbers and hyphens, ending in `.md`. For example, `my-first-post.md` would appear at `https://aadarshaparazuli.github.io/Billu-Portfolio/blog/my-first-post/`. Keep the filename stable to preserve shared links.
-3. Copy the following template. Replace the sample values and bracketed text, enter a valid date like `2026-12-17` and choose one category. Keep the two lines of three dashes. Put your own Markdown below the second line.
+3. Copy the following template. Replace the sample values and bracketed text, enter a valid date like `2026-12-17` and choose your categories. Keep the two lines of three dashes. Put your own Markdown below the second line.
 
 ```markdown
 ---
@@ -33,7 +33,7 @@ published: false
 
 ## Categories
 
-Use one of Financial markets, Investing, Entrepreneurship, Technology, Cryptocurrency, Economics, Geopolitics or Personal experiences.
+Choose from Financial markets, Investing, Entrepreneurship, Technology, Cryptocurrency, Economics, Geopolitics, Personal experiences and Financial literacy. For an article covering two subjects, use `category: "Technology / Financial markets"`. The archive filters, related articles, metadata and RSS feed will use both subjects.
 
 ## Edit, remove or share
 

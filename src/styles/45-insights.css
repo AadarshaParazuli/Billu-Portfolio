@@ -433,3 +433,305 @@ footer.journal-bar {
     gap: 1.05em;
   }
 }
+/* Section 08 and the shared subscription dialog. */
+.explore {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 1.45em;
+  min-height: 52px;
+  font-size: clamp(0.78rem, 0.96vw, 1.12rem);
+  font-weight: 810;
+  font-stretch: 91%;
+  letter-spacing: 0.055em;
+  padding: 0.92em 1.42em;
+  white-space: nowrap;
+  transition:
+    color 0.28s,
+    transform 0.35s var(--ease);
+}
+.explore::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -4px;
+  background: var(--lime);
+  transform: translateX(-104%) skew(-12deg);
+  transition: transform 0.47s var(--ease);
+}
+.explore .explore-arrow {
+  display: grid;
+  place-items: center;
+  transform: rotate(-36deg);
+  transition: transform 0.47s var(--ease);
+}
+.explore:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.explore:is(:hover, :focus-visible)::before {
+  transform: translateX(0) skew(0);
+}
+.explore:is(:hover, :focus-visible) .explore-arrow {
+  transform: translateX(0.23em) rotate(0);
+}
+.explore:active {
+  transform: translateY(0) scale(0.98);
+}
+.feed-trigger {
+  transition: color 0.25s;
+}
+.feed-trigger .icon {
+  transition: transform 0.4s var(--ease);
+}
+.feed-trigger:is(:hover, :focus-visible) .icon {
+  transform: rotate(-12deg) scale(1.17);
+}
+:root:has(#feed-panel[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+#feed-panel {
+  --pad: clamp(23px, 5vw, 44px);
+  width: min(550px, 92vw);
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 9px;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 95px #20241940;
+  font: 480 1rem/1.55 var(--sans);
+  letter-spacing: -0.012em;
+}
+#feed-panel::backdrop {
+  background: rgb(32 36 25 / 0.69);
+}
+#feed-panel[open] {
+  animation: feed-in 0.42s var(--ease) both;
+}
+#feed-panel[open]::backdrop {
+  animation: feed-shade 0.32s both;
+}
+#feed-panel.is-closing {
+  animation: feed-out 0.19s ease-in both;
+}
+#feed-panel.is-closing::backdrop {
+  animation: feed-shade 0.2s reverse both;
+}
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes feed-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+@keyframes feed-shade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.feed-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--forest);
+  color: var(--paper);
+  padding: calc(var(--pad) * 0.86) var(--pad) var(--pad);
+}
+.feed-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    circle at 112% 110%,
+    transparent 0 14px,
+    var(--sage) 14.5px 15.2px,
+    transparent 15.6px 20px
+  );
+  opacity: 0.21;
+  mask-image: linear-gradient(90deg, transparent 36%, #000 100%);
+}
+#feed-panel .eyebrow {
+  font-size: 0.7rem;
+}
+#feed-panel .feed-head .eyebrow {
+  color: var(--lime);
+  gap: 0.7em;
+  min-height: 26px;
+}
+#feed-panel h2 {
+  font: 400 clamp(2.7rem, 9.95vw, 4.65rem) / 1 var(--display);
+  margin-top: 0.33em;
+  letter-spacing: -0.012em;
+}
+#feed-panel h2 > span:not(.word) {
+  color: var(--lime);
+}
+.feed-close {
+  position: absolute;
+  top: clamp(14px, 4vw, 25px);
+  right: clamp(14px, 4vw, 25px);
+  width: 44px;
+  border-color: var(--line);
+  transition:
+    transform 0.4s var(--ease),
+    background 0.25s,
+    color 0.25s;
+}
+.feed-close:is(:hover, :focus-visible) {
+  background: var(--lime);
+  color: var(--ink);
+  transform: rotate(8deg);
+  outline-color: var(--paper);
+}
+.feed-body {
+  padding: calc(var(--pad) * 0.8) var(--pad) 9px;
+}
+.feed-address {
+  display: block;
+  margin: 1.5rem 0 1.2rem;
+}
+.feed-address .eyebrow {
+  margin-bottom: 0.45rem;
+  color: var(--moss);
+}
+.feed-address input {
+  width: 100%;
+  min-width: 0;
+  color: var(--moss);
+  padding: 0.86rem;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font: 540 0.93rem/1.3 var(--sans);
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+}
+.feed-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 32px);
+  flex-wrap: wrap;
+}
+.feed-actions .journal-action,
+.feed-actions .journal-link {
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+}
+.feed-actions .journal-action {
+  justify-content: center;
+  min-width: 154px;
+}
+.feed-actions .journal-action.copied {
+  background: var(--lime);
+  color: var(--ink);
+}
+.feed-actions .journal-action:not(.copied) .check,
+.feed-actions .copied .copy {
+  display: none;
+}
+.feed-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 2rem;
+  margin-top: 0.43rem;
+  color: var(--moss);
+}
+@media (max-width: 700px) {
+  .journal-links {
+    gap: 10px 23px;
+  }
+  .journal-links .feed-trigger {
+    font-size: 0.71rem;
+  }
+  .journal-bar .feed-trigger {
+    font-size: 0.63rem;
+  }
+  .journal-bar nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 470px) {
+  .journal-links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .journal-bar nav .feed-trigger span {
+    max-width: 9em;
+    text-align: left;
+  }
+  .feed-actions {
+    display: grid;
+    justify-items: center;
+    gap: 0.35em;
+  }
+  .feed-actions .journal-action {
+    width: 100%;
+    min-height: 48px;
+  }
+  .feed-body {
+    font-size: 0.96rem;
+  }
+  .feed-address input {
+    font-size: 1rem;
+  }
+  .feed-status {
+    text-align: center;
+  }
+}
+@media (max-width: 365px) {
+  .journal-bar nav .feed-trigger .icon {
+    display: none;
+  }
+  .journal-bar nav {
+    gap: 9px;
+  }
+}
+@media (max-height: 650px) {
+  #feed-panel {
+    --pad: 17px;
+    max-height: 94dvh;
+  }
+  .feed-close {
+    top: 8px;
+    right: 9px;
+  }
+  .feed-body {
+    font-size: 0.925rem;
+    line-height: 1.45;
+  }
+  .feed-status {
+    min-height: 1.4rem;
+    margin-top: 0.2rem;
+  }
+  #feed-panel h2 {
+    font-size: 2.5rem;
+  }
+  .feed-address {
+    margin: 0.7rem 0;
+  }
+}

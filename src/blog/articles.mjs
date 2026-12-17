@@ -13,6 +13,7 @@ export const categories = [
   'Geopolitics',
   'Personal experiences',
 ]
+const allTopics = [...categories, 'Financial literacy']
 export const cover = 'assets/img/hero_01_professional-1254.webp'
 const markdown = new MarkdownIt({ html: false })
 const formatter = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
@@ -32,10 +33,16 @@ function article(file) {
     if (typeof data[key] !== 'string' || !data[key].trim()) throw Error('Missing ' + key)
   }
   const { title, description, date, image = cover, alt = '' } = data
-  const category = categories.find(
-    (name) => name.toLowerCase() === data.category.trim().toLowerCase(),
-  )
-  if (!category) throw Error('Unknown category. Choose ' + categories.join(', '))
+  const topics = [
+    ...new Set(
+      data.category.split('/').map((part) => {
+        const label = allTopics.find((name) => name.toLowerCase() === part.trim().toLowerCase())
+        if (!label) throw Error('Unknown category. Choose ' + allTopics.join(', '))
+        return label
+      }),
+    ),
+  ]
+  const category = topics.join(' / ')
   if (
     !/^\d{4}-\d\d-\d\d$/.test(date) ||
     !Number.isFinite(Date.parse(date)) ||
@@ -58,18 +65,21 @@ function article(file) {
     .trim()
   if (!text) throw Error('Article text is empty')
   const html = markdown.renderer.render(tokens, markdown.options, {})
-  const minutes = Math.max(1, Math.ceil(text.split(/\s+/u).length / 220))
+  const words = text.split(/\s+/u).length
+  const minutes = Math.max(1, Math.ceil(words / 220))
   return {
     slug,
     title,
     description,
     date,
     category,
+    topics,
     image,
     alt,
     html,
     text,
     minutes,
+    words,
     displayDate: formatter.format(new Date(date)),
     url: site + 'blog/' + slug + '/',
   }

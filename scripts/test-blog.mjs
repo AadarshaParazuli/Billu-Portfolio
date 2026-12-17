@@ -23,12 +23,18 @@ try {
   for (const path of [
     'src/styles',
     'src/blog/client.js',
+    'src/blog/feed.js',
     'assets/img/hero_01_professional-1254.webp',
   ])
     cpSync(path, join(dir, path), { recursive: true })
   process.chdir(dir)
   mkdirSync('articles')
   assert.equal(buildBlog().length, 0)
+  assert(highlights([]).includes('EXPLORE ALL ARTICLES'))
+  assert(highlights([]).includes('href="./blog/index.html"'))
+  assert.equal((read('blog/index.html').match(/id="feed-panel"/g) || []).length, 1)
+  assert(read('blog/index.html').includes('SUBSCRIBE TO INSIGHTS'))
+  assert(read('blog/index.html').includes(site + 'feed.xml'))
   assert(!read('feed.xml').includes('<item>'))
   assert(!read('blog/index.html').includes('<article '))
   for (const cat of categories) assert(read('blog/index.html').includes(cat))
@@ -73,6 +79,19 @@ ${'unit '.repeat(222)}
   }
   const related = read('blog/case-4/index.html').split('class="related"')[1]
   assert(related.indexOf('case-1') < related.indexOf('case-3'))
+  write(
+    'case-2',
+    sample(2).replace('category: Investing', 'category: Financial Literacy / Investing'),
+  )
+  const crossListed = buildBlog().find((p) => p.slug === 'case-2')
+  assert.deepEqual(crossListed.topics, ['Financial literacy', 'Investing'])
+  assert(read('blog/index.html').includes('<option>Financial literacy</option>'))
+  assert(
+    read('feed.xml').includes(
+      '<category>Financial literacy</category><category>Investing</category>',
+    ),
+  )
+  assert(read('blog/case-2/index.html').includes('aria-controls="feed-panel"'))
   write('case-4', sample(4, false))
   buildBlog()
   assert(!existsSync('dist/blog/case-4/index.html'))

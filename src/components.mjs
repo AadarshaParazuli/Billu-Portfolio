@@ -7,7 +7,11 @@ export const esc = (value) =>
     .replaceAll('"', '&quot;')
 export const pad = (n) => String(n).padStart(2, '0')
 // Inline the same mark in the loader, navigation, footer and arcade.
-export const mark = readFileSync(new URL('../assets/billu.svg', import.meta.url), 'utf8').trim()
+const brandAsset = (file) =>
+  readFileSync(new URL('../assets/' + file, import.meta.url), 'utf8')
+    .trim()
+    .replace('fill="#25291E"', 'fill="currentColor"')
+export const mark = `<span class="bill">${brandAsset('symbol.svg')}${brandAsset('billu.svg')}</span>`
 export const shapes = {
   up: '<path d="M12 21V3M4 11l8-8 8 8"/>',
   down: '<path d="M12 3v18m8-8-8 8-8-8"/>',

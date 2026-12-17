@@ -1,6 +1,6 @@
 import { buildBlog } from './blog.mjs'
 import { site, cover } from '../src/blog/articles.mjs'
-import { highlights, discovery } from '../src/blog/views.mjs'
+import { highlights, discovery, feedPanel } from '../src/blog/views.mjs'
 import { buildArcade } from './arcade.mjs'
 import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs'
 import { person, socials } from '../src/content/profile.mjs'
@@ -84,6 +84,7 @@ ${focus}
 ${highlights(posts)}
 </main>
 ${closing}
+${feedPanel('./')}
 </body>
 </html>`,
 )

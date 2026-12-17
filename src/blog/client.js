@@ -19,7 +19,7 @@
       let found = 0
       entries.forEach((entry, i) => {
         entry.hidden =
-          !!(category.value && entry.dataset.category !== category.value) ||
+          !!(category.value && !entry.dataset.category.split(' / ').includes(category.value)) ||
           !terms.every((t) => index[i].includes(t))
         if (!entry.hidden) found++
       })

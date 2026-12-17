@@ -12,6 +12,16 @@ const css = read('site.css')
 const js = read('site.js')
 new Script(js)
 new Script(read('journal.js'))
+new Script(read('feed.js'))
+assert(html.includes('EXPLORE ALL ARTICLES') && html.includes('href="./blog/index.html"'))
+for (const page of [html, read('blog/index.html')]) {
+  assert(page.includes('SUBSCRIBE TO INSIGHTS'))
+  assert(page.includes('aria-controls="feed-panel"') && page.includes('<dialog id="feed-panel"'))
+  assert(page.includes('type="application/rss+xml"') && page.includes('data-feed-copy'))
+  assert(page.includes('feed.js"') && page.includes('class="brand-word"'))
+}
+for (const file of ['billu', 'symbol', 'favicon'])
+  assert(read('assets/' + file + '.svg').includes('viewBox='))
 assert(html.includes('id="insights"') && html.includes('hero_03_helmet'))
 assert(
   html.indexOf('id="future"') < html.indexOf('id="insights"') &&

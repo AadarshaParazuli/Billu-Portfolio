@@ -7,10 +7,38 @@ const archive = site + 'blog/'
 const feedTitle = esc(name + ' by ' + person.name)
 const label = 'Insights &amp; <em>Thoughts.</em>'
 const rss = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>`
-const rssLink = (base) =>
-  `<a class="journal-link" href="${base}feed.xml" type="application/rss+xml">${rss} RSS feed</a>`
+const rssLink = (
+  base,
+) => `<button type="button" class="journal-link feed-trigger" aria-haspopup="dialog" aria-controls="feed-panel" hidden>${rss}<span>SUBSCRIBE TO INSIGHTS</span></button>
+  <noscript><a class="journal-link" href="${base}feed.xml">Open RSS Feed</a></noscript>`
 export const discovery = (base) =>
-  `<link rel="alternate" type="application/rss+xml" title="${feedTitle}" href="${base}feed.xml">`
+  `<link rel="alternate" type="application/rss+xml" title="${feedTitle}" href="${base}feed.xml">
+<script defer src="${base}feed.js"></script>`
+
+export const feedPanel = (
+  base,
+) => `<dialog id="feed-panel" aria-labelledby="feed-title" aria-describedby="feed-help">
+  <div class="feed-sheet">
+    <div class="feed-head">
+      <div class="eyebrow">${rss} RSS subscription</div>
+      <button type="button" class="feed-close circle" aria-label="Close subscription panel" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="feed-title">Subscribe to <br><span>Insights.</span></h2>
+    </div>
+    <div class="feed-body">
+      <p id="feed-help">RSS delivers new articles to your feed reader. Copy this link, then paste it into “Add feed” in your reader.</p>
+      <label class="feed-address"><span class="eyebrow">RSS link</span>
+        <input type="url" readonly spellcheck="false" value="${site}feed.xml">
+      </label>
+      <div class="feed-actions">
+        <button class="journal-action" type="button" data-feed-copy>${icon('copy')}${icon('check')}<span>Copy RSS Link</span></button>
+        <a class="journal-link" href="${base}feed.xml" target="_blank" rel="noopener noreferrer" type="application/rss+xml" aria-label="Open RSS Feed in a new tab">Open RSS Feed ${icon('out')}</a>
+      </div>
+      <p class="feed-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</dialog>`
 
 // A fan of turning pages, drawn with the same ink and contours as the homepage.
 function leaves() {
@@ -49,7 +77,7 @@ export function highlights(posts) {
     <div class="journal-intro">
       <div><h2 id="writing" data-in>${label}</h2>
         ${!posts.length ? '<p class="waiting" data-in>No articles published yet.</p>' : ''}
-        <div class="journal-links" data-in><a class="journal-action" data-page href="./blog/index.html">View All Articles ${icon('out')}</a>${rssLink('./')}</div></div>
+        <div class="journal-links" data-in><a class="journal-action explore" data-page href="./blog/index.html"><span>EXPLORE ALL ARTICLES</span><span class="explore-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>${rssLink('./')}</div></div>
       <div data-in>${leaves()}</div>
     </div>
     ${posts.length ? previews(posts.slice(0, 3), './', 'home') : ''}
@@ -81,7 +109,7 @@ function documentPage(body, schema, post) {
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${esc(image)}">
-${post ? `<meta property="article:published_time" content="${post.date}"><meta property="article:section" content="${esc(post.category)}">` : ''}
+${post ? `<meta property="article:published_time" content="${post.date}"><meta property="article:section" content="${esc(post.topics[0])}">${post.topics.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join('')}` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${desc}">
@@ -97,6 +125,7 @@ ${discovery(base)}
 <nav aria-label="Blog navigation">${post ? ' <a data-page class="journal-link" href="../index.html">All articles</a>' : rssLink(base)}<a data-page class="journal-link" href="${base}index.html#insights">Home ${icon('out')}</a></nav></header>
 <main id="reading">${body}</main>
 <footer class="journal-bar"><span>© ${esc(person.name)}</span>${rssLink(base)}</footer>
+${feedPanel(base)}
 </body></html>`
 }
 
@@ -109,19 +138,23 @@ const info = (p) => ({
   mainEntityOfPage: p.url,
   author,
   datePublished: p.date,
-  articleSection: p.category,
+  articleSection: p.topics,
+  wordCount: p.words,
+  timeRequired: 'PT' + p.minutes + 'M',
+  isAccessibleForFree: true,
   image: site + p.image,
   inLanguage: 'en',
 })
 
 export function listing(posts) {
+  const choices = [...new Set([...categories, ...posts.flatMap((p) => p.topics)])]
   return documentPage(
     `<div class="archive-head"><p class="eyebrow">${slash} Writing by ${esc(person.name)}</p>
     <h1>${label}</h1></div>
     <form hidden role="search" class="journal-tools">
       <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input name="q" type="search" aria-label="Search articles" placeholder="Search articles" maxlength="200"></label>
-      <select name="category" aria-label="Filter by category"><option value="">All categories</option>${categories.map((c) => `<option>${esc(c)}</option>`).join('')}</select>
+      <select name="category" aria-label="Filter by category"><option value="">All categories</option>${choices.map((c) => `<option>${esc(c)}</option>`).join('')}</select>
     </form>
     <div class="journal-result"><span role="status"></span><button type="reset" hidden>Clear filters</button></div>
     ${
@@ -134,9 +167,10 @@ export function listing(posts) {
 }
 
 export function articlePage(p, posts) {
+  const relevance = (other) => other.topics.filter((t) => p.topics.includes(t)).length
   const related = posts
     .filter((other) => other.slug !== p.slug)
-    .sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category))
+    .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 3)
   return documentPage(
     `<article class="story-page">
@@ -150,7 +184,7 @@ export function articlePage(p, posts) {
       <span role="status"></span><input hidden readonly aria-label="Article URL" value="${p.url}">
     </footer></article>
     ${related.length ? `<section class="related" aria-labelledby="related"><h2 id="related">Related articles</h2>${previews(related, '../../', 'related')}</section>` : ''}
-    <a data-page class="journal-link" href="../index.html">View All Articles ${icon('out')}</a>`,
+    <a data-page class="journal-link" href="../index.html">EXPLORE ALL ARTICLES ${icon('out')}</a>`,
     info(p),
     p,
   )
@@ -166,7 +200,7 @@ ${posts
     (
       p,
     ) => `<item><title>${esc(p.title)}</title><link>${p.url}</link><guid isPermaLink="true">${p.url}</guid>
-<pubDate>${new Date(p.date).toUTCString()}</pubDate><category>${esc(p.category)}</category>
+<pubDate>${new Date(p.date).toUTCString()}</pubDate>${p.topics.map((t) => `<category>${esc(t)}</category>`).join('')}
 <description>${esc(p.description)}</description></item>`,
   )
   .join('\n')}
