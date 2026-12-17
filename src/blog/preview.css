@@ -1,0 +1,123 @@
+/* Loaded only by the human-readable RSS page. */
+.rss-back .icon {
+  rotate: -90deg;
+  transition: transform 0.38s var(--ease);
+}
+.rss-back:is(:hover, :focus-visible) .icon {
+  transform: translateY(-0.23em);
+}
+.journal main {
+  padding-top: clamp(42px, 4.6vw, 92px);
+}
+.rss-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 5vw;
+  align-items: center;
+}
+.rss-emblem {
+  background: var(--lime);
+  border-radius: 50%;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  width: 2.7em;
+  aspect-ratio: 1;
+}
+.rss-emblem .icon {
+  width: 1.48em;
+  height: 1.48em;
+}
+.rss-intro h1 {
+  margin: 0.24em 0 0;
+  font-size: clamp(4rem, 9vw, 16rem);
+}
+.rss-intro h1 em {
+  display: block;
+}
+.rss-subscribe {
+  color: var(--moss);
+  font-size: clamp(1.06rem, 1.55vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  max-width: 37ch;
+  justify-self: end;
+}
+.rss-subscribe .feed-actions {
+  display: none;
+}
+.rss-subscribe.can-copy .feed-actions {
+  margin-top: clamp(20px, 2vw, 42px);
+  display: flex;
+  gap: 0.6em 1em;
+}
+.rss-subscribe .journal-action {
+  min-height: 50px;
+  font-size: max(0.77rem, var(--small));
+}
+.rss-subscribe .feed-status {
+  min-height: 0;
+  margin: 0;
+  letter-spacing: 0;
+}
+/* Keep the confirmation available to screen readers without moving the article grid. */
+.rss-subscribe .feed-status:empty,
+.rss-subscribe .copied + .feed-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.rss-subscribe .feed-address {
+  margin-bottom: 0;
+}
+.rss-latest {
+  margin-top: clamp(46px, 5vw, 110px);
+}
+.rss-latest h2 {
+  padding-block: 1.9em;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 740px) {
+  .rss-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .rss-intro h1 {
+    font-size: min(15vw, 6rem);
+    margin-top: 0.32em;
+  }
+  .rss-subscribe {
+    justify-self: start;
+    max-width: 48ch;
+    font-size: 1.05rem;
+  }
+  .rss-subscribe .feed-status {
+    text-align: left;
+  }
+}
+@media (max-width: 470px) {
+  .rss-subscribe {
+    width: 100%;
+    min-width: 0;
+  }
+  .rss-subscribe .feed-status {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rss-subscribe {
+    animation: read-in 0.6s 0.08s var(--ease) both;
+  }
+  .rss-latest .entry {
+    animation-delay: 0.12s;
+  }
+  .rss-latest .entry:nth-child(2) {
+    animation-delay: 0.17s;
+  }
+  .rss-latest .entry:nth-child(3) {
+    animation-delay: 0.22s;
+  }
+}

@@ -24,6 +24,7 @@ try {
     'src/styles',
     'src/blog/client.js',
     'src/blog/feed.js',
+    'src/blog/preview.css',
     'assets/img/hero_01_professional-1254.webp',
   ])
     cpSync(path, join(dir, path), { recursive: true })
@@ -36,6 +37,8 @@ try {
   assert(read('blog/index.html').includes('SUBSCRIBE TO INSIGHTS'))
   assert(read('blog/index.html').includes(site + 'feed.xml'))
   assert(!read('feed.xml').includes('<item>'))
+  assert(read('rss/index.html').includes('No articles published yet.'))
+  assert(existsSync('dist/rss/preview.css'))
   assert(!read('blog/index.html').includes('<article '))
   for (const cat of categories) assert(read('blog/index.html').includes(cat))
   const sample = (i, live = true) => `---
@@ -64,7 +67,22 @@ ${'unit '.repeat(222)}
   const feed = read('feed.xml')
   const map = read('sitemap.xml')
   assert.equal((feed.match(/<item>/g) || []).length, 4)
-  assert(![listing, feed, map].some((file) => file.includes('case-5')))
+  const rssPage = read('rss/index.html')
+  assert(![listing, feed, map, rssPage].some((file) => file.includes('case-5')))
+  assert(rssPage.includes('rel="canonical" href="' + site + 'rss/"'))
+  assert(rssPage.includes('href="../blog/index.html"') && rssPage.includes('Back to Blog'))
+  assert(rssPage.includes('data-feed-copy') && rssPage.includes('value="' + site + 'feed.xml"'))
+  assert(rssPage.includes('type="application/rss+xml"') && !rssPage.includes('id="feed-panel"'))
+  assert.deepEqual(
+    Array.from(rssPage.matchAll(/href="\.\.\/blog\/([^/]+)\/index\.html"/g), (link) => link[1]),
+    posts.map((post) => post.slug),
+  )
+  assert.equal((rssPage.match(/Read Article/g) || []).length, posts.length)
+  assert(rssPage.includes('Testing &lt;escaping&gt; &amp; punctuation'))
+  for (const html of [listing, read('blog/case-1/index.html')]) {
+    assert.match(html, /<a [^>]*href="(?:\.\.\/)+rss\/index\.html"[^>]*>Open RSS Feed/)
+    assert.doesNotMatch(html, /<a [^>]*href="[^"]*feed\.xml"/)
+  }
   for (const post of posts) {
     const page = read('blog/' + post.slug + '/index.html')
     const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)/)[1])
@@ -96,6 +114,7 @@ ${'unit '.repeat(222)}
   buildBlog()
   assert(!existsSync('dist/blog/case-4/index.html'))
   assert(!read('sitemap.xml').includes('case-4'))
+  assert(!read('rss/index.html').includes('case-4'))
   write('case-1', sample(1).replace('2025-04-01', '2025-02-30'))
   assert.throws(buildBlog, /valid YYYY/)
   console.log(

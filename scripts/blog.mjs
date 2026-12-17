@@ -9,7 +9,7 @@ import {
   readdirSync,
 } from 'node:fs'
 import { readArticles, site } from '../src/blog/articles.mjs'
-import { articlePage, listing, rssFeed, sitemap } from '../src/blog/views.mjs'
+import { articlePage, listing, rssFeed, rssPreview, sitemap } from '../src/blog/views.mjs'
 
 export function buildBlog() {
   const posts = readArticles()
@@ -39,6 +39,9 @@ export function buildBlog() {
     mkdirSync(folder, { recursive: true })
     writeFileSync(folder + '/index.html', articlePage(post, posts))
   }
+  mkdirSync('dist/rss', { recursive: true })
+  cpSync('src/blog/preview.css', 'dist/rss/preview.css')
+  writeFileSync('dist/rss/index.html', rssPreview(posts))
   writeFileSync('dist/feed.xml', rssFeed(posts))
   writeFileSync('dist/sitemap.xml', sitemap(posts))
   writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + site + 'sitemap.xml\n')

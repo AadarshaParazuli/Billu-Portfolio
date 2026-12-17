@@ -4,13 +4,15 @@ import { categories, cover, site } from './articles.mjs'
 
 const name = 'Insights & Thoughts'
 const archive = site + 'blog/'
+const previewUrl = site + 'rss/'
 const feedTitle = esc(name + ' by ' + person.name)
 const label = 'Insights &amp; <em>Thoughts.</em>'
 const rss = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>`
+const copyButton = `<button class="journal-action" type="button" data-feed-copy>${icon('copy')}${icon('check')}<span>Copy RSS Link</span></button>`
 const rssLink = (
   base,
 ) => `<button type="button" class="journal-link feed-trigger" aria-haspopup="dialog" aria-controls="feed-panel" hidden>${rss}<span>SUBSCRIBE TO INSIGHTS</span></button>
-  <noscript><a class="journal-link" href="${base}feed.xml">Open RSS Feed</a></noscript>`
+  <noscript><a class="journal-link" href="${base}rss/index.html">Open RSS Feed</a></noscript>`
 export const discovery = (base) =>
   `<link rel="alternate" type="application/rss+xml" title="${feedTitle}" href="${base}feed.xml">
 <script defer src="${base}feed.js"></script>`
@@ -32,8 +34,8 @@ export const feedPanel = (
         <input type="url" readonly spellcheck="false" value="${site}feed.xml">
       </label>
       <div class="feed-actions">
-        <button class="journal-action" type="button" data-feed-copy>${icon('copy')}${icon('check')}<span>Copy RSS Link</span></button>
-        <a class="journal-link" href="${base}feed.xml" target="_blank" rel="noopener noreferrer" type="application/rss+xml" aria-label="Open RSS Feed in a new tab">Open RSS Feed ${icon('out')}</a>
+        ${copyButton}
+        <a class="journal-link" href="${base}rss/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open RSS Feed in a new tab">Open RSS Feed ${icon('out')}</a>
       </div>
       <p class="feed-status" role="status" aria-live="polite"></p>
     </div>
@@ -84,17 +86,26 @@ export function highlights(posts) {
   </section>`
 }
 
-function documentPage(body, schema, post) {
+function documentPage(body, schema, { post, preview = false } = {}) {
   const base = post ? '../../' : '../'
-  const title = esc((post?.title || name) + ' — ' + person.name)
+  const title = esc(
+    (post?.title || (preview ? name + ' — RSS Feed' : name)) + ' — ' + person.name,
+  )
   const desc = esc(
     post?.description ||
+      (preview &&
+        'Read the latest Insights & Thoughts by ' +
+          person.name +
+          ' and subscribe in your RSS reader.') ||
       'Articles by ' +
         person.name +
         ' on financial markets, investing, entrepreneurship, technology, cryptocurrency, economics, geopolitics and personal experiences.',
   )
-  const url = post?.url || archive
+  const url = post?.url || (preview ? previewUrl : archive)
   const image = site + (post?.image || cover)
+  const navigation = preview
+    ? `<a class="journal-link rss-back" data-page href="../blog/index.html">${icon('up')} Back to Blog</a>`
+    : `${post ? ' <a data-page class="journal-link" href="../index.html">All articles</a>' : rssLink(base)}<a data-page class="journal-link" href="${base}index.html#insights">Home ${icon('out')}</a>`
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -116,16 +127,16 @@ ${post ? `<meta property="article:published_time" content="${post.date}"><meta p
 <meta name="twitter:image" content="${esc(image)}">
 ${discovery(base)}
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${base}journal.css">
+<link rel="stylesheet" href="${base}journal.css">${preview ? '<link rel="stylesheet" href="./preview.css">' : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')}</script>
 <script defer src="${base}shared.js"></script><script defer src="${base}journal.js"></script>
 </head><body class="journal">
 <a href="#reading" class="skip">Skip to content</a>
 <header class="journal-bar"><a data-page aria-label="Billu, home" href="${base}index.html#home">${mark}</a>
-<nav aria-label="Blog navigation">${post ? ' <a data-page class="journal-link" href="../index.html">All articles</a>' : rssLink(base)}<a data-page class="journal-link" href="${base}index.html#insights">Home ${icon('out')}</a></nav></header>
+<nav aria-label="Blog navigation">${navigation}</nav></header>
 <main id="reading">${body}</main>
-<footer class="journal-bar"><span>© ${esc(person.name)}</span>${rssLink(base)}</footer>
-${feedPanel(base)}
+<footer class="journal-bar"><span>© ${esc(person.name)}</span>${preview ? `<a class="journal-link" href="#reading">Back to top ${icon('up')}</a>` : rssLink(base)}</footer>
+${preview ? '' : feedPanel(base)}
 </body></html>`
 }
 
@@ -186,7 +197,45 @@ export function articlePage(p, posts) {
     ${related.length ? `<section class="related" aria-labelledby="related"><h2 id="related">Related articles</h2>${previews(related, '../../', 'related')}</section>` : ''}
     <a data-page class="journal-link" href="../index.html">EXPLORE ALL ARTICLES ${icon('out')}</a>`,
     info(p),
-    p,
+    { post: p },
+  )
+}
+
+export function rssPreview(posts) {
+  return documentPage(
+    `<div class="rss-intro">
+      <header class="archive-head">
+        <p class="eyebrow"><span class="rss-emblem">${rss}</span> RSS feed</p>
+        <h1>${label}</h1>
+      </header>
+      <div class="rss-subscribe">
+        <p>RSS brings new articles straight to your feed reader. Copy the link below and paste it into your reader’s “Add feed” field to subscribe.</p>
+        <div class="feed-actions">${copyButton}<span class="feed-status" role="status" aria-live="polite"></span></div>
+        <label class="feed-address"><span class="eyebrow">RSS link</span>
+          <input type="url" spellcheck="false" readonly value="${site}feed.xml">
+        </label>
+      </div>
+    </div>
+    <section class="rss-latest" aria-labelledby="latest">
+      <h2 id="latest" class="eyebrow">${slash} Latest articles</h2>
+      ${posts.length ? previews(posts, '../', 'feed') : '<p>No articles published yet.</p>'}
+    </section>`,
+    {
+      '@type': 'CollectionPage',
+      name: name + ' — RSS Feed',
+      url: previewUrl,
+      author,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: posts.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: p.url,
+          name: p.title,
+        })),
+      },
+    },
+    { preview: true },
   )
 }
 

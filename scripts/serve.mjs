@@ -53,6 +53,7 @@ createServer((req, res) => {
   }
   if (/^\/blog(?:\/[a-z0-9-]+)?$/.test(path))
     return res.writeHead(302, { Location: path + '/' }).end()
+  if (path === '/rss') return res.writeHead(302, { Location: '/rss/' }).end()
   if (path === '/games') return res.writeHead(302, { Location: '/games/' }).end()
   if (path.endsWith('/')) path += 'index.html'
   const file = resolve(root, '.' + path)
