@@ -1,0 +1,233 @@
+@font-face {
+  font-family: 'Mona Sans';
+  src: url(assets/fonts/mona-sans.woff2) format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Anton;
+  src: url(assets/fonts/anton.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url(assets/fonts/bodoni-moda.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url(assets/fonts/bodoni-moda-italic.woff2) format('woff2');
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --ink: #25291e;
+  --forest: #202419;
+  --olive: #303426;
+  --moss: #505640;
+  --sage: #c2c5ae;
+  --cream: #e5e5d6;
+  --paper: #f2f1e7;
+  --lime: #d4fc19;
+  --chalk: #dadbc9;
+  --line: #dcdcc245;
+  --rule: #353b2445;
+  --sans: 'Mona Sans', Arial, sans-serif;
+  --display: Anton, Impact, 'Arial Narrow', sans-serif;
+  --serif: 'Bodoni Moda', Georgia, serif;
+  --gutter: 5.35vw;
+  --edge: clamp(23px, 3.2vw, 78px);
+  --space: clamp(80px, 10vw, 240px);
+  --ease: cubic-bezier(0.18, 0.76, 0.22, 1);
+  --small: clamp(0.7rem, 0.85vw, 1rem);
+  --body: clamp(1rem, 1.31vw, 1.5rem);
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+  background: var(--forest);
+  color: var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+blockquote,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+body {
+  font-size: var(--body);
+  font-weight: 480;
+  letter-spacing: -0.012em;
+  font-synthesis: none;
+  line-height: 1.6;
+}
+h1,
+h2 {
+  font: 400 clamp(3.5rem, 8.1vw, 15rem) / 0.99 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+h3,
+strong {
+  font-family: var(--sans);
+  font-weight: 750;
+  letter-spacing: -0.037em;
+  line-height: 1.04;
+  font-stretch: 91%;
+}
+em {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+h2 em {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 6px;
+}
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+.icon {
+  height: 1.25em;
+  width: 1.25em;
+  flex: none;
+}
+.circle {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: clamp(44px, 3.65vw, 72px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.35s,
+    color 0.35s,
+    border-color 0.35s;
+}
+:is(a, button):is(:hover, :focus-visible) .circle {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--forest);
+}
+.bill {
+  width: clamp(97px, 8.1vw, 180px);
+  overflow: visible;
+}
+.mark-accent {
+  fill: var(--lime);
+}
+.kicker,
+.chapter,
+.meta,
+.hero-foot,
+figcaption,
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font: 750 var(--small) / 1.35 var(--sans);
+  font-stretch: 96%;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.slashes {
+  display: inline-block;
+  width: 1.65em;
+  height: 1.1em;
+  transform: skewX(-22deg);
+  background: linear-gradient(
+    to right,
+    currentColor 21%,
+    transparent 21% 39%,
+    currentColor 39% 60%,
+    transparent 60% 78%,
+    currentColor 78%
+  );
+}
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: -140px;
+  left: 1rem;
+  padding: 0.8em;
+  background: var(--lime);
+  color: var(--ink);
+}
+.skip:focus {
+  top: 1rem;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  :root {
+    --gutter: 6vw;
+    --edge: 6vw;
+  }
+}
+body::after {
+  position: fixed;
+  content: '';
+  pointer-events: none;
+  inset: 0;
+  background: var(--olive);
+  border-top: 5px solid var(--lime);
+  z-index: 100;
+  transform: translateY(102%);
+  transition: transform 0.34s var(--ease);
+}
+body.arriving:not(.departing)::after {
+  animation: unveil 0.45s var(--ease) both;
+  transform: translateY(0);
+}
+body.departing::after {
+  transform: translateY(0);
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}

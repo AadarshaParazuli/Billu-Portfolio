@@ -1,0 +1,181 @@
+import { esc, icon, index, mark, slash } from '../components.mjs'
+import { person } from '../content/profile.mjs'
+import { categories, cover, site } from './articles.mjs'
+
+const name = 'Insights & Thoughts'
+const archive = site + 'blog/'
+const feedTitle = esc(name + ' by ' + person.name)
+const label = 'Insights &amp; <em>Thoughts.</em>'
+const rss = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>`
+const rssLink = (base) =>
+  `<a class="journal-link" href="${base}feed.xml" type="application/rss+xml">${rss} RSS feed</a>`
+export const discovery = (base) =>
+  `<link rel="alternate" type="application/rss+xml" title="${feedTitle}" href="${base}feed.xml">`
+
+// A fan of turning pages, drawn with the same ink and contours as the homepage.
+function leaves() {
+  const pages = Array.from({ length: 19 }, (_, i) => {
+    const angle = (i - 9) * 7.4
+    return `<path d="M0 0 Q-5 -80 12 -186 L98 -225 Q76 -102 0 0Z" transform="rotate(${angle})"
+      fill="${i === 11 ? 'var(--lime)' : i < 11 ? 'var(--olive)' : 'var(--paper)'}"
+      stroke="${i < 11 ? 'var(--paper)' : 'var(--olive)'}"/>`
+  }).join('')
+  return `<svg class="leaves" aria-hidden="true" viewBox="-195 -259 452 305" fill="none">
+    <g stroke-width="1.65" stroke-linejoin="round">${pages}</g>
+    <path d="M-134 12 Q-48 -11 0 8 Q54 -8 147 12" stroke="currentColor" stroke-width="3"/>
+    <circle cy="10" r="6" fill="currentColor"/></svg>`
+}
+
+function meta(p) {
+  return `<div class="entry-meta"><span>${esc(p.category)}</span><time datetime="${p.date}">${p.displayDate}</time><span>${p.minutes} min read</span></div>`
+}
+function previews(posts, base, location) {
+  return `<div class="entries">${posts
+    .map(
+      (
+        p,
+      ) => `<article class="entry" ${location === 'home' ? 'data-in' : ''} data-category="${esc(p.category)}" ${location === 'list' ? `data-text="${esc(p.text)}"` : ''}>
+    <a data-page href="${base}blog/${p.slug}/index.html">
+    <div class="entry-media"><img src="${base}${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></div>
+    ${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+    <span class="journal-link">Read Article ${icon('out')}</span></a></article>`,
+    )
+    .join('')}</div>`
+}
+
+export function highlights(posts) {
+  return `<section class="spread insights" id="insights" aria-labelledby="writing">
+    ${index(8, 'Writing')}
+    <div class="journal-intro">
+      <div><h2 id="writing" data-in>${label}</h2>
+        ${!posts.length ? '<p class="waiting" data-in>No articles published yet.</p>' : ''}
+        <div class="journal-links" data-in><a class="journal-action" data-page href="./blog/index.html">View All Articles ${icon('out')}</a>${rssLink('./')}</div></div>
+      <div data-in>${leaves()}</div>
+    </div>
+    ${posts.length ? previews(posts.slice(0, 3), './', 'home') : ''}
+  </section>`
+}
+
+function documentPage(body, schema, post) {
+  const base = post ? '../../' : '../'
+  const title = esc((post?.title || name) + ' — ' + person.name)
+  const desc = esc(
+    post?.description ||
+      'Articles by ' +
+        person.name +
+        ' on financial markets, investing, entrepreneurship, technology, cryptocurrency, economics, geopolitics and personal experiences.',
+  )
+  const url = post?.url || archive
+  const image = site + (post?.image || cover)
+  return `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<meta name="author" content="${esc(person.name)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="${post ? 'article' : 'website'}">
+<meta property="og:site_name" content="${feedTitle}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${esc(image)}">
+${post ? `<meta property="article:published_time" content="${post.date}"><meta property="article:section" content="${esc(post.category)}">` : ''}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${desc}">
+<meta name="twitter:image" content="${esc(image)}">
+${discovery(base)}
+<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${base}journal.css">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')}</script>
+<script defer src="${base}shared.js"></script><script defer src="${base}journal.js"></script>
+</head><body class="journal">
+<a href="#reading" class="skip">Skip to content</a>
+<header class="journal-bar"><a data-page aria-label="Billu, home" href="${base}index.html#home">${mark}</a>
+<nav aria-label="Blog navigation">${post ? ' <a data-page class="journal-link" href="../index.html">All articles</a>' : rssLink(base)}<a data-page class="journal-link" href="${base}index.html#insights">Home ${icon('out')}</a></nav></header>
+<main id="reading">${body}</main>
+<footer class="journal-bar"><span>© ${esc(person.name)}</span>${rssLink(base)}</footer>
+</body></html>`
+}
+
+const author = { '@type': 'Person', name: person.name, url: site }
+const info = (p) => ({
+  '@type': 'BlogPosting',
+  headline: p.title,
+  description: p.description,
+  url: p.url,
+  mainEntityOfPage: p.url,
+  author,
+  datePublished: p.date,
+  articleSection: p.category,
+  image: site + p.image,
+  inLanguage: 'en',
+})
+
+export function listing(posts) {
+  return documentPage(
+    `<div class="archive-head"><p class="eyebrow">${slash} Writing by ${esc(person.name)}</p>
+    <h1>${label}</h1></div>
+    <form hidden role="search" class="journal-tools">
+      <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input name="q" type="search" aria-label="Search articles" placeholder="Search articles" maxlength="200"></label>
+      <select name="category" aria-label="Filter by category"><option value="">All categories</option>${categories.map((c) => `<option>${esc(c)}</option>`).join('')}</select>
+    </form>
+    <div class="journal-result"><span role="status"></span><button type="reset" hidden>Clear filters</button></div>
+    ${
+      posts.length
+        ? previews(posts, '../', 'list')
+        : `<div class="empty-journal">${leaves()}<p>No articles published yet.</p></div>`
+    }`,
+    { '@type': 'Blog', name, url: archive, author, blogPost: posts.map(info) },
+  )
+}
+
+export function articlePage(p, posts) {
+  const related = posts
+    .filter((other) => other.slug !== p.slug)
+    .sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category))
+    .slice(0, 3)
+  return documentPage(
+    `<article class="story-page">
+    <header>${meta(p)}<h1>${esc(p.title)}</h1><p class="standfirst">${esc(p.description)}</p><p class="byline">By ${esc(person.name)}</p></header>
+    <img class="story-image" src="../../${esc(p.image)}" alt="${esc(p.alt)}" fetchpriority="high">
+    <div class="prose">${p.html}</div>
+    <footer class="sharing">
+      <button hidden class="journal-action" data-share>Share ${icon('out')}</button>
+      <button hidden class="journal-link" data-copy>Copy link ${icon('copy')}</button>
+      <a class="journal-link" href="mailto:?subject=${encodeURIComponent(p.title)}&amp;body=${encodeURIComponent(p.url)}">Email ${icon('out')}</a>
+      <span role="status"></span><input hidden readonly aria-label="Article URL" value="${p.url}">
+    </footer></article>
+    ${related.length ? `<section class="related" aria-labelledby="related"><h2 id="related">Related articles</h2>${previews(related, '../../', 'related')}</section>` : ''}
+    <a data-page class="journal-link" href="../index.html">View All Articles ${icon('out')}</a>`,
+    info(p),
+    p,
+  )
+}
+
+export function rssFeed(posts) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>${feedTitle}</title><link>${archive}</link><description>Latest articles by ${esc(person.name)}</description>
+<language>en</language><atom:link href="${site}feed.xml" rel="self" type="application/rss+xml"/>
+${posts
+  .map(
+    (
+      p,
+    ) => `<item><title>${esc(p.title)}</title><link>${p.url}</link><guid isPermaLink="true">${p.url}</guid>
+<pubDate>${new Date(p.date).toUTCString()}</pubDate><category>${esc(p.category)}</category>
+<description>${esc(p.description)}</description></item>`,
+  )
+  .join('\n')}
+</channel></rss>`
+}
+
+export function sitemap(posts) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[site, archive, ...posts.map((p) => p.url)].map((url) => `<url><loc>${url}</loc></url>`).join('\n')}
+</urlset>`
+}

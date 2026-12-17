@@ -1,0 +1,293 @@
+/* The cover is opt-in and takes itself away, even if the main script fails. */
+.intro {
+  display: none;
+}
+.opening .intro {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  pointer-events: none;
+  z-index: 15;
+  animation: peel 0.72s 1.19s var(--ease) both;
+}
+.intro-brand {
+  font-size: 8vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.26em;
+  overflow: hidden;
+}
+.intro-brand .bill {
+  width: 3em;
+  animation: arrive 0.78s var(--ease) both;
+}
+.intro-brand strong {
+  font-stretch: 93%;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-size: 1.14em;
+  transform: skewX(-12deg);
+  animation: arrive 0.8s 0.2s var(--ease) both;
+  padding-right: 0.12em;
+}
+.intro-brand span {
+  font: 400 1.1em/1 var(--sans);
+  color: var(--lime);
+  animation: arrive 0.8s 0.1s var(--ease) both;
+}
+@keyframes peel {
+  0% {
+    clip-path: inset(0);
+    background: var(--forest);
+  }
+  45% {
+    background: var(--moss);
+  }
+  99% {
+    visibility: visible;
+  }
+  100% {
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+  }
+}
+@keyframes arrive {
+  from {
+    translate: 0 118%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 22px;
+    opacity: 0;
+  }
+  to {
+    translate: 0;
+    opacity: 1;
+  }
+}
+@keyframes grow {
+  from {
+    scale: 1.045;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--edge) var(--gutter);
+  color: var(--ink);
+  transition:
+    transform 0.45s var(--ease),
+    background 0.3s;
+}
+.links,
+.contact-link,
+.menu {
+  display: flex;
+  align-items: center;
+}
+.links,
+.menu {
+  gap: clamp(26px, 2.65vw, 68px);
+  font-size: clamp(0.8rem, 0.98vw, 1.24rem);
+  font-weight: 730;
+  font-stretch: 90%;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.links a:not(.contact-link) {
+  position: relative;
+  padding-block: 0.55em;
+}
+.links a:not(.contact-link)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.3em;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.links a:hover::after,
+.links a:focus-visible::after {
+  transform: scaleX(1);
+}
+.links .contact-link {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0.9em 1.32em;
+  border-radius: 5px;
+  gap: 1.2em;
+  font-weight: 800;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.out {
+  transition: transform 0.4s var(--ease);
+  width: 1em;
+  height: 1em;
+}
+.links .contact-link:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--lime);
+}
+.contact-link:hover .out {
+  transform: translate(2px, -2px);
+}
+.menu {
+  display: none;
+  gap: 12px;
+  min-height: 44px;
+}
+.menu i {
+  width: 23px;
+  height: 10px;
+  position: relative;
+}
+.menu i::before,
+.menu i::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  inset: 0 0 auto;
+  height: 1.5px;
+  transition: transform 0.45s var(--ease);
+}
+.menu i::after {
+  top: auto;
+  bottom: 0;
+}
+.menu[aria-expanded='true'] i::before {
+  transform: translateY(4.25px) rotate(45deg);
+}
+.menu[aria-expanded='true'] i::after {
+  transform: translateY(-4.25px) rotate(-45deg);
+}
+.bar.fixed,
+.bar.visible {
+  color: var(--paper);
+}
+.bar.fixed .links .contact-link:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.bar.fixed {
+  position: fixed;
+  background: var(--forest);
+  padding-block: 12px;
+  transform: translateY(-110%);
+}
+.bar.fixed.show,
+.bar.fixed:focus-within,
+.bar.visible {
+  transform: none;
+}
+.bar.fixed .bill {
+  width: 90px;
+}
+.bar.fixed .links {
+  font-size: 0.88rem;
+}
+.bar.visible {
+  position: fixed;
+  background: var(--forest);
+  padding-block: 12px;
+}
+#directory {
+  position: absolute;
+  top: 99%;
+  left: 0;
+  right: 0;
+  background: var(--forest);
+  padding: 1rem var(--gutter) 6vh;
+  overflow: auto;
+  max-height: calc(100dvh - 66px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6vw;
+  animation: open 0.42s var(--ease);
+}
+#directory a {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  border-bottom: 1px solid #ffffff26;
+  font: 400 clamp(1.3rem, 4vw, 3rem) / 1 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  padding: 0.6em 0;
+  animation: rise 0.36s calc(var(--i) * 0.025s) var(--ease) both;
+}
+#directory a:hover {
+  color: var(--lime);
+}
+@keyframes open {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (max-width: 900px) {
+  .menu-on .bar .links {
+    display: none;
+  }
+  .menu-on .menu {
+    display: flex;
+  }
+  .bar {
+    padding-block: calc(var(--edge) - 6px);
+  }
+  .bar .bill {
+    width: 90px;
+  }
+  html:not(.menu-on) .bar {
+    position: static;
+    color: var(--paper);
+    background: var(--forest);
+    gap: 1.6rem;
+    flex-wrap: wrap;
+  }
+  html:not(.menu-on) .links {
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    justify-content: start;
+    font-size: 0.85rem;
+  }
+  html:not(.menu-on) .hero {
+    padding-top: 2rem;
+  }
+  html:not(.menu-on) .links .contact-link {
+    border: 0;
+    background: transparent;
+    color: var(--lime);
+    padding: 0;
+  }
+}
+@media (max-width: 540px) {
+  #directory {
+    grid-template-columns: 1fr;
+  }
+  #directory a {
+    font-size: clamp(20px, 3.4svh, 30px);
+    padding: 0.43em 0;
+  }
+}

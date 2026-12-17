@@ -1,0 +1,280 @@
+.business {
+  background: var(--cream);
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.business h2 {
+  font-size: clamp(3rem, 8.05vw, 16rem);
+  line-height: 0.98;
+}
+.business h2 em {
+  color: var(--moss);
+}
+.venture-layout {
+  display: grid;
+  grid-template-columns: 41% 47%;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3vw;
+}
+.sculpture {
+  width: 100%;
+  height: auto;
+  rotate: var(--angle, 0deg);
+}
+.venture {
+  color: var(--moss);
+  width: 90%;
+  margin-inline: auto;
+}
+.venture path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: clamp(0.85px, 0.08vw, 1.6px);
+}
+.markets {
+  background: var(--forest);
+  color: var(--paper);
+  overflow: hidden;
+}
+.markets :is(.chapter, .kicker, .meta) {
+  color: var(--lime);
+}
+.markets-intro {
+  display: grid;
+  grid-template-columns: 58% 38%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6vw;
+}
+.markets h2 {
+  font-size: 7.3vw;
+}
+.markets-intro p {
+  margin-top: 2.5vw;
+  max-width: 41ch;
+  color: var(--chalk);
+}
+.orbit {
+  color: var(--sage);
+}
+.markets em,
+.future em {
+  color: var(--sage);
+}
+.markets summary {
+  justify-content: flex-start;
+  gap: 3vw;
+}
+.markets summary .icon {
+  margin-left: auto;
+}
+.markets summary small {
+  min-width: 2ch;
+}
+.markets .details-body {
+  padding: 0 0 2em calc(3vw + 2ch);
+  max-width: 56ch;
+}
+.idea {
+  margin: var(--space) auto 0;
+  max-width: 77vw;
+  text-align: center;
+}
+.idea .kicker {
+  justify-content: center;
+}
+.idea blockquote {
+  margin: 2.8vw auto;
+  font-size: clamp(2rem, 4.2vw, 7.2rem);
+  max-width: 21em;
+}
+.idea p {
+  font-size: max(0.8rem, 0.94vw);
+  color: var(--sage);
+  max-width: 62em;
+  margin: auto;
+}
+.philosophy {
+  min-height: 88svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: clamp(46px, 6vw, 130px);
+  background: var(--paper);
+  color: var(--ink);
+}
+.philosophy blockquote {
+  text-align: center;
+  max-width: 13.6em;
+  font-size: clamp(2.35rem, 6.25vw, 12rem);
+  line-height: 1.08;
+}
+.philosophy em {
+  color: var(--moss);
+}
+/* Ease the shared position so even a wheel step travels through the words in order. */
+@property --quote-position {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.moving .philosophy blockquote {
+  transition: --quote-position 0.26s cubic-bezier(0.22, 0.65, 0.29, 1);
+}
+.moving .philosophy .word {
+  --lift: 0.27em;
+  --t: clamp(0, var(--quote-position, 0) - var(--cue), 1);
+  --ink-level: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));
+  opacity: var(--ink-level);
+  translate: 0 calc((1 - var(--ink-level)) * var(--lift));
+  /* Give the mask room for the italic overhangs and descenders without moving the text. */
+  padding: 0.08em 0.14em 0.18em;
+  margin: -0.08em -0.14em -0.18em;
+  mask-image: linear-gradient(#000 43%, transparent 77%);
+  mask-size: 150% 350%;
+  mask-position: 50% calc(100% - 90% * var(--ink-level));
+  mask-repeat: no-repeat;
+}
+.moving .philosophy em .word {
+  --lift: 0.38em;
+}
+.now,
+.future {
+  background: var(--olive);
+  color: var(--paper);
+}
+.now {
+  padding-bottom: 5vw;
+}
+.now :is(.chapter, .meta, em),
+.future .chapter {
+  color: var(--lime);
+}
+.now-layout {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: start;
+}
+.now-layout ul {
+  list-style: none;
+  padding: 0;
+}
+.now-layout li {
+  border-top: 1px solid var(--line);
+  padding: 1.15em 0;
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  font-size: clamp(1.08rem, 1.64vw, 2.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.now-layout li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.now h2 {
+  font-size: 7.4vw;
+}
+.now em {
+  font: inherit;
+}
+.future {
+  padding-top: 6vw;
+  background: var(--olive);
+}
+.future h2 {
+  font-size: clamp(3.5rem, 8.6vw, 16rem);
+}
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw 9vw;
+  margin: 6vw 0;
+}
+.plans h3 {
+  font-size: clamp(1.8rem, 2.6vw, 5rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 0.5em;
+  font-weight: 740;
+  text-transform: uppercase;
+}
+.plans p {
+  color: var(--chalk);
+  max-width: 47ch;
+}
+.personal {
+  display: flex;
+  align-items: baseline;
+  gap: 2vw;
+  border-top: 1px solid var(--line);
+  padding-top: 3vw;
+}
+.personal i {
+  flex: none;
+  color: var(--lime);
+  font-size: 0.8em;
+}
+.personal p {
+  font-size: clamp(0.95rem, 1.15vw, 1.5rem);
+  color: var(--chalk);
+  max-width: 80ch;
+}
+@media (max-width: 700px) {
+  .business h2 {
+    font-size: 13vw;
+  }
+  .venture-layout,
+  .markets-intro,
+  .now-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 2.5rem;
+  }
+  .sculpture {
+    width: min(72vw, 320px);
+    margin: auto;
+  }
+  .markets-intro {
+    margin-bottom: 2.6rem;
+    gap: 1.4rem;
+  }
+  .markets-intro p {
+    margin-top: 1.5rem;
+  }
+  .markets h2 {
+    font-size: 11.75vw;
+  }
+  .markets .details-body {
+    padding-left: 0;
+  }
+  .idea {
+    max-width: none;
+  }
+  .idea blockquote {
+    margin: 1.8rem auto;
+  }
+  .now h2 {
+    font-size: 14vw;
+  }
+  .now li {
+    gap: 1.3em;
+  }
+  .future {
+    padding-top: 5rem;
+  }
+  .future h2 {
+    font-size: 11.5vw;
+  }
+  .plans {
+    grid-template-columns: 1fr;
+    margin: 3rem 0;
+    gap: 2.2rem;
+  }
+  .personal {
+    padding-top: 2rem;
+    gap: 5vw;
+  }
+}
