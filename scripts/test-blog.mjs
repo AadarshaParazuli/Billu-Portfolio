@@ -88,6 +88,11 @@ ${'unit '.repeat(222)}
     const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)/)[1])
     assert.equal(schema['@type'], 'BlogPosting')
     assert.equal(schema.headline, post.title)
+    assert.equal((page.match(/id="contact-panel"/g) || []).length, 1)
+    assert(page.includes('data-contact') && page.includes('../../contact.js'))
+    assert(!page.includes('mailto:'))
+    const subject = page.match(/<textarea name="subject"[^>]*>([^<]*)<\/textarea>/)[1]
+    assert.equal(subject.replaceAll('&amp;', '&'), post.title)
     assert.equal(schema.url, site + 'blog/' + post.slug + '/')
     assert(page.includes('rel="canonical" href="' + post.url + '"'))
     assert(page.includes('property="og:url" content="' + post.url + '"'))

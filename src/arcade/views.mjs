@@ -1,3 +1,4 @@
+import { contactAssets, contactButton, contactDialog } from '../contact/views.mjs'
 import { esc, icon, mark, pad, slash } from '../components.mjs'
 const arrowBack =
   '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12H2m9-9-9 9 9 9"/></svg>'
@@ -45,11 +46,13 @@ function page(path, title, mode, body) {
 <link rel="icon" href="${path}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${path}assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${path}arcade.css">
+${contactAssets(path)}
 <script defer src="${path}shared.js"></script>
 <script defer src="${path}arcade.js"></script>
 </head>
 <body class="${mode}">
 ${body}
+${contactDialog()}
 </body>
 </html>`
 }
@@ -93,7 +96,7 @@ export function collection(list) {
     ${list.map(card).join('')}
   </section>
  </main>
- <footer><span>Games by Aadarsha Upadhayaya</span><a class="back" data-page href="../index.html#home">${arrowBack} Back to home</a></footer>`,
+ <footer><span>Games by Aadarsha Upadhayaya</span>${contactButton('back')}<a class="back" data-page href="../index.html#home">${arrowBack} Back to home</a></footer>`,
   )
 }
 export function player(game) {
@@ -117,7 +120,7 @@ export function player(game) {
   </div>
   <details class="help" open>
     <summary>How to play ${icon('plus')}</summary>
-    <p>${esc(game.instructions)} ${game.mobile ? '' : 'Use a desktop keyboard.'}${game.desktop ? '' : 'Use a touchscreen.'}</p>
+    <p>${esc(game.instructions)} ${game.mobile ? '' : 'Use a desktop keyboard.'}${game.desktop ? '' : 'Use a touchscreen.'} ${contactButton('help-contact')}</p>
   </details>
  </main>`,
   )

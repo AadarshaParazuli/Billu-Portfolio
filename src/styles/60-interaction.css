@@ -367,7 +367,7 @@
 }
 .copy-email,
 .top .icon,
-.email-line a {
+.email-line .email-contact {
   transition:
     color 0.35s,
     transform 0.45s var(--ease),

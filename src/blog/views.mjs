@@ -1,3 +1,4 @@
+import { contactAssets, contactButton, contactDialog } from '../contact/views.mjs'
 import { esc, icon, index, mark, slash } from '../components.mjs'
 import { person } from '../content/profile.mjs'
 import { categories, cover, site } from './articles.mjs'
@@ -79,7 +80,7 @@ export function highlights(posts) {
     <div class="journal-intro">
       <div><h2 id="writing" data-in>${label}</h2>
         ${!posts.length ? '<p class="waiting" data-in>No articles published yet.</p>' : ''}
-        <div class="journal-links" data-in><a class="journal-action explore" data-page href="./blog/index.html"><span>EXPLORE ALL ARTICLES</span><span class="explore-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>${rssLink('./')}</div></div>
+        <div class="journal-links" data-in><a class="journal-action explore" data-page href="./blog/index.html"><span>EXPLORE ALL ARTICLES</span><span class="explore-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>${rssLink('./')}${contactButton()}</div></div>
       <div data-in>${leaves()}</div>
     </div>
     ${posts.length ? previews(posts.slice(0, 3), './', 'home') : ''}
@@ -129,14 +130,16 @@ ${discovery(base)}
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${base}journal.css">${preview ? '<link rel="stylesheet" href="./preview.css">' : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')}</script>
+${contactAssets(base)}
 <script defer src="${base}shared.js"></script><script defer src="${base}journal.js"></script>
 </head><body class="journal">
 <a href="#reading" class="skip">Skip to content</a>
 <header class="journal-bar"><a data-page aria-label="Billu, home" href="${base}index.html#home">${mark}</a>
 <nav aria-label="Blog navigation">${navigation}</nav></header>
 <main id="reading">${body}</main>
-<footer class="journal-bar"><span>© ${esc(person.name)}</span>${preview ? `<a class="journal-link" href="#reading">Back to top ${icon('up')}</a>` : rssLink(base)}</footer>
+<footer class="journal-bar"><span>© ${esc(person.name)}</span>${post ? '' : contactButton()}${preview ? `<a class="journal-link" href="#reading">Back to top ${icon('up')}</a>` : rssLink(base)}</footer>
 ${preview ? '' : feedPanel(base)}
+${contactDialog(post?.title)}
 </body></html>`
 }
 
@@ -191,7 +194,7 @@ export function articlePage(p, posts) {
     <footer class="sharing">
       <button hidden class="journal-action" data-share>Share ${icon('out')}</button>
       <button hidden class="journal-link" data-copy>Copy link ${icon('copy')}</button>
-      <a class="journal-link" href="mailto:?subject=${encodeURIComponent(p.title)}&amp;body=${encodeURIComponent(p.url)}">Email ${icon('out')}</a>
+      ${contactButton()}
       <span role="status"></span><input hidden readonly aria-label="Article URL" value="${p.url}">
     </footer></article>
     ${related.length ? `<section class="related" aria-labelledby="related"><h2 id="related">Related articles</h2>${previews(related, '../../', 'related')}</section>` : ''}

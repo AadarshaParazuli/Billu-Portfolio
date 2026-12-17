@@ -32,7 +32,7 @@ function mountStory() {
       } else if (item.nodeType === Node.ELEMENT_NODE) splitText(item)
     }
   }
-  const titles = all('h2:not(.eyebrow),blockquote')
+  const titles = all('h2:not(.eyebrow):not(#contact-title),blockquote')
   const labels = titles.map((title) => title.innerText.trim().replace(/\s+/g, ' '))
   titles.forEach((title, i) => {
     if (title.matches('h2')) title.setAttribute('aria-label', labels[i])

@@ -1,3 +1,4 @@
+import { contactProps } from '../contact/views.mjs'
 import { mark, icon, esc, slash, currents } from '../components.mjs'
 import { person } from '../content/profile.mjs'
 export const routes = [
@@ -29,7 +30,7 @@ const nav = (menu = false) =>
     )
     .map(
       ([id, name], n) =>
-        `<a href="#${id}" class="${id === 'contact' ? 'contact-link' : ''}" style="--i:${n}">${name}${id === 'contact' ? icon('out') : ''}</a>`,
+        `<a href="#${id}"${id === 'contact' ? ' ' + contactProps : ''} class="${id === 'contact' ? 'contact-link' : ''}" style="--i:${n}">${name}${id === 'contact' ? icon('out') : ''}</a>`,
     )
     .join('')
 export const header = `

@@ -39,4 +39,4 @@ function mountCopy(button, link, status, kind, rest = '') {
     )
   })
 }
-mountCopy(one('.copy-email'), one('.email-line a'), one('.email-line [role="status"]'), 'Email')
+mountCopy(one('.copy-email'), one('.email-line .email-contact'), one('.email-line [role="status"]'), 'Email')

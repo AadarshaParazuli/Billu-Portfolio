@@ -1,0 +1,414 @@
+/* Shared contact controls and the native, focus-contained message dialog. */
+.contact-trigger .envelope {
+  transition: transform 0.36s var(--ease);
+}
+.contact-trigger:is(:hover, :focus-visible) .envelope {
+  transform: translateY(-2px) rotate(-9deg);
+}
+.email-contact {
+  letter-spacing: inherit;
+}
+.journal-links .contact-trigger {
+  font-size: max(0.71rem, var(--small));
+}
+footer.journal-bar:has(.contact-trigger) {
+  gap: 8px 20px;
+}
+.help-contact {
+  color: var(--lime);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.help-contact .icon {
+  display: none;
+}
+@media (max-width: 520px) {
+  footer.journal-bar:has(.contact-trigger) > span {
+    flex-basis: 100%;
+  }
+}
+:root:has(#contact-panel[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+#contact-panel {
+  --inset: clamp(22px, 4vw, 42px);
+  --invalid: #903824;
+  border: 0;
+  width: min(640px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 490 1rem/1.4 var(--sans);
+  letter-spacing: -0.012em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 28px 90px #20241940;
+  scroll-padding-block: 18px;
+}
+#contact-panel::backdrop {
+  background: rgb(32 36 25 / 0.64);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#contact-panel[open] {
+  animation: letter-in 0.45s var(--ease) both;
+}
+#contact-panel[open]::backdrop {
+  animation: letter-dim 0.3s ease both;
+}
+#contact-panel.leaving {
+  animation: letter-out 0.19s ease-in both;
+}
+#contact-panel.leaving::backdrop {
+  animation: letter-dim 0.19s ease-in reverse both;
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes letter-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+@keyframes letter-dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.letter-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(23px, 3.5vw, 37px) var(--inset) clamp(24px, 3.5vw, 37px);
+  color: var(--paper);
+  background: var(--forest);
+}
+.letter-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    ellipse 54% 145% at 95% 144%,
+    transparent 0 16px,
+    var(--sage) 16.5px 17px,
+    transparent 17.4px 22px
+  );
+  mask-image: linear-gradient(90deg, transparent 25%, #000);
+  opacity: 0.23;
+}
+#contact-panel .eyebrow {
+  font-size: clamp(0.63rem, 2.6vw, 0.73rem);
+  color: var(--lime);
+  gap: 0.9em;
+  padding-right: 40px;
+}
+#contact-title {
+  margin-top: 0.31em;
+  color: var(--paper);
+  font: 400 clamp(2.3rem, 10.9vw, 4.55rem) / 1.08 var(--display);
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+#contact-title span {
+  color: var(--lime);
+}
+.letter-close {
+  position: absolute;
+  top: clamp(10px, 3vw, 22px);
+  right: clamp(12px, 3.3vw, 25px);
+  width: 44px;
+  height: 44px;
+  border-color: var(--line);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.3s,
+    color 0.3s;
+}
+.letter-close:is(:hover, :focus-visible) {
+  background: var(--lime);
+  color: var(--ink);
+  transform: rotate(8deg);
+  outline-color: var(--paper);
+}
+.letter-form,
+.letter-receipt {
+  padding: clamp(24px, 3.5vw, 36px) var(--inset);
+}
+.letter-form fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.letter-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 26px) 26px;
+}
+.letter-field {
+  display: block;
+  min-width: 0;
+}
+.letter-field.full {
+  grid-column: 1/-1;
+}
+.letter-field span {
+  display: block;
+  color: var(--moss);
+  font: 745 0.725rem/1.25 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition:
+    color 0.25s,
+    transform 0.32s var(--ease);
+}
+.letter-field:focus-within span {
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.letter-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 3px;
+  border: 0;
+  border-radius: 0;
+  padding: 9px 0 11px;
+  font: 510 1rem/1.45 var(--sans);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  background: transparent;
+  caret-color: var(--olive);
+  box-shadow: inset 0 -1px 0 #50564070;
+  background-image: linear-gradient(var(--lime), var(--lime));
+  background-size: 0 4px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  outline: 0;
+  transition:
+    background-size 0.39s var(--ease),
+    box-shadow 0.3s;
+}
+.letter-field textarea {
+  resize: vertical;
+  min-height: 86px;
+  max-height: 28vh;
+}
+.letter-field textarea[name='subject'] {
+  resize: none;
+  min-height: 44px;
+  max-height: 7em;
+  field-sizing: content;
+}
+.letter-field :is(input, textarea):focus {
+  background-size: 100% 4px;
+  box-shadow: inset 0 -1.5px 0 var(--ink);
+}
+.letter-field [aria-invalid] {
+  background-image: none;
+  box-shadow: inset 0 -1.5px 0 var(--invalid);
+}
+.letter-field small,
+.letter-status {
+  display: block;
+  color: var(--invalid);
+  font-size: 0.84rem;
+  font-weight: 580;
+  line-height: 1.4;
+  margin-top: 0.52em;
+}
+.letter-field small:empty,
+.letter-status:empty {
+  display: none;
+}
+.letter-status {
+  margin-top: 1rem;
+}
+.letter-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  justify-content: space-between;
+  margin-top: clamp(24px, 3vw, 32px);
+}
+.letter-note {
+  font-size: 0.82rem;
+  color: var(--moss);
+  letter-spacing: -0.006em;
+}
+.letter-send {
+  min-height: 52px;
+  min-width: 188px;
+  display: inline-flex;
+  gap: 1.6em;
+  justify-content: center;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 5px;
+  padding: 1.04em 1.45em;
+  font: 780 0.8rem/1.2 var(--sans);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  outline-color: var(--ink);
+  transition:
+    color 0.26s,
+    background 0.26s,
+    transform 0.38s var(--ease);
+}
+.letter-send:enabled:is(:hover, :focus-visible) {
+  background: var(--lime);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.letter-send .out {
+  transition: transform 0.4s var(--ease);
+}
+.letter-send:is(:hover, :focus-visible) .out {
+  transform: translate(2px, -2px) rotate(8deg);
+}
+.letter-send:active {
+  transform: scale(0.98);
+}
+.letter-send i,
+.letter-send:disabled .out {
+  display: none;
+}
+.letter-send:disabled {
+  cursor: wait;
+  background: var(--moss);
+}
+.letter-send:disabled i {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--lime);
+  animation: letter-spin 0.7s linear infinite;
+}
+@keyframes letter-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.letter-receipt {
+  text-align: center;
+  padding-block: clamp(32px, 6vw, 62px);
+  animation: letter-in 0.46s var(--ease) both;
+}
+.letter-tick {
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0 auto 1.25rem;
+  font-size: 1.8rem;
+}
+.letter-receipt h3 {
+  font-size: clamp(1.8rem, 6vw, 2.45rem);
+  outline: none;
+}
+.letter-receipt p {
+  margin: 0.6em 0 1.7em;
+  color: var(--moss);
+}
+@media (max-width: 560px) {
+  .letter-fields {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+  .letter-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .letter-send {
+    width: 100%;
+  }
+  .letter-field textarea[name='message'] {
+    height: 100px;
+  }
+  .letter-form {
+    padding-block: 22px;
+  }
+  .letter-note {
+    font-size: 0.75rem;
+  }
+}
+@media (max-height: 690px) {
+  #contact-panel {
+    --inset: clamp(17px, 4vw, 32px);
+    max-height: 96dvh;
+  }
+  .letter-head {
+    padding-block: 18px;
+  }
+  #contact-title {
+    font-size: clamp(2rem, 9.8vw, 3.1rem);
+  }
+  .letter-close {
+    top: 6px;
+    right: 10px;
+  }
+  .letter-form {
+    padding-block: 17px;
+  }
+  .letter-fields {
+    row-gap: 11px;
+  }
+  .letter-field textarea[name='message'] {
+    height: 80px;
+    min-height: 74px;
+  }
+  .letter-actions {
+    margin-top: 18px;
+  }
+  .letter-send {
+    min-height: 46px;
+  }
+}
+@media (max-height: 590px) and (max-width: 560px) {
+  .letter-actions {
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .letter-form {
+    padding-block: 12px;
+  }
+  .letter-head {
+    padding-block: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact-panel[open],
+  #contact-panel::backdrop {
+    animation: none !important;
+  }
+}

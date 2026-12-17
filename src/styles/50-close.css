@@ -146,7 +146,7 @@ a.network:is(:hover, :focus-visible) .out {
   letter-spacing: -0.022em;
 }
 .email-line,
-.email-line a,
+.email-line .email-contact,
 .top,
 .sign-off {
   display: flex;
@@ -160,16 +160,16 @@ a.network:is(:hover, :focus-visible) .out {
   font-size: clamp(0.94rem, 1.36vw, 2.4rem);
   letter-spacing: -0.02em;
 }
-.email-line a {
+.email-line .email-contact {
   gap: 0.7em;
   font-weight: 600;
   border-bottom: 1px solid #ffffff8c;
   padding: 0.42em 0;
 }
-.email-line a:hover {
+.email-line .email-contact:hover {
   color: var(--lime);
 }
-.email-line a:hover .icon {
+.email-line .email-contact:hover .icon {
   transform: translate(2px, -2px);
 }
 .copy-email {
@@ -292,7 +292,7 @@ a.network:is(:hover, :focus-visible) .out {
     gap: 2vw;
     font-size: clamp(0.76rem, 3.8vw, 1.3rem);
   }
-  .email-line a {
+  .email-line .email-contact {
     gap: 0.35em;
   }
 }

@@ -1,3 +1,4 @@
+import { contactProps } from '../contact/views.mjs'
 import { index, esc, icon, currents, mark } from '../components.mjs'
 import { person, socials } from '../content/profile.mjs'
 
@@ -27,7 +28,7 @@ export const closing = `<footer>
       <div class="say" data-in>
         <p>${esc(person.invitation)}</p>
         <div class="email-line">
-          <a href="mailto:${esc(person.email)}">${esc(person.email)}${icon('out')}</a>
+          <button type="button" class="email-contact" ${contactProps} title="Send a message">${esc(person.email)}${icon('out')}</button>
           <button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address" hidden>${icon('copy')}${icon('check')}</button>
           <span role="status" aria-live="polite"></span>
         </div>

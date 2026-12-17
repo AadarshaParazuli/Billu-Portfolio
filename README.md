@@ -16,9 +16,23 @@ Edit the source and run `npm run build` from this folder. Changes under `dist` a
 
 ### Edit profiles and personal information
 
-The `socials` list in [profile.mjs](src/content/profile.mjs) sets the order, displayed `handle` and destination `href`. Keep the existing IDs for icon selection. Leave a URL empty to disable it. The same list supplies the Person metadata. All six supplied profiles are active, with Discord second. The email address is `person.email`. Mail opens the visitor’s email app. The copy button selects the address for manual copying if clipboard access is blocked.
+The `socials` list in [profile.mjs](src/content/profile.mjs) sets the order, displayed `handle` and destination `href`. Keep the existing IDs for icon selection. Leave a URL empty to disable it. The same list supplies the Person metadata. All six supplied profiles are active, with Discord second. The email address is `person.email`. The email button opens the shared contact form. The copy button selects the address for manual copying if clipboard access is blocked.
 
 [journey.mjs](src/content/journey.mjs) holds milestones, education, the creative background and photo captions. The Experience selector reuses the original milestones. My Journey Education keeps the label “Early on” because its dates are unconfirmed. Design studies have only a supplied start year. [interests.mjs](src/content/interests.mjs) contains the business and market sections.
+
+### Contact form and Web3Forms
+
+The free **BILLU Portfolio Contact** form is configured for `parazulibillgates77@gmail.com`. The homepage, blog, RSS preview and arcade use [the same popup](src/contact/views.mjs). Every article uses its title as the initial subject. Visitors can edit it.
+
+To change the form or recipient later, follow these steps.
+
+1. Sign in to the [Web3Forms dashboard](https://app.web3forms.com/dashboard) using the receiving email address. Open **BILLU Portfolio Contact** or create a free form for the new recipient. Verify the address and use `https://aadarshaparazuli.github.io/Billu-Portfolio/` for the website URL.
+2. Open the form’s setup page and copy the **Form Access Key**. This [public form ID](https://docs.web3forms.com/getting-started/faq) is visible in static HTML. Never put a password, one-time code, dashboard token or private API key here.
+3. Edit the single `accessKey` constant in [src/contact/views.mjs](src/contact/views.mjs). For a new address, also edit `person.email` in [src/content/profile.mjs](src/content/profile.mjs). The form ID determines delivery. The profile address controls the visible text and copy button.
+4. Commit to `main` and check **Publish portfolio** under GitHub Actions. For local builds, use `npm test` and then `npm run preview`. Submitting from a local preview also sends real mail.
+5. Send one test through the deployed form. Confirm it arrived in the intended inbox and that replying uses the visitor’s email. Check spam and the dashboard if missing. Success means [the API](https://docs.web3forms.com/getting-started/api-reference) accepted the request. After an uncertain network result, check for delivery before retrying.
+
+The form checks the fields, rejects a filled hidden bot field, blocks concurrent requests and checks the last successful submission for two minutes in the same tab. Where supported, only its fingerprint and timestamp go into session storage. Closing the dialog retains unsent fields on the current page. No email application, server code or GitHub secret is required.
 
 ### Add a game
 

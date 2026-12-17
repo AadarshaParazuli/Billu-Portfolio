@@ -1,3 +1,4 @@
+import { contactAssets, contactDialog } from '../src/contact/views.mjs'
 import { buildBlog } from './blog.mjs'
 import { site, cover } from '../src/blog/articles.mjs'
 import { highlights, discovery, feedPanel } from '../src/blog/views.mjs'
@@ -13,6 +14,8 @@ import { closing } from '../src/sections/closing.mjs'
 mkdirSync('dist', { recursive: true })
 cpSync('assets', 'dist/assets', { recursive: true })
 cpSync('src/shared.js', 'dist/shared.js')
+cpSync('src/contact/contact.css', 'dist/contact.css')
+cpSync('src/contact/contact.js', 'dist/contact.js')
 for (const [dir, ext] of [
   ['styles', 'css'],
   ['motion', 'js'],
@@ -62,6 +65,7 @@ ${discovery('./')}
 <link rel="preload" href="./assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 ${heroSrc.map((src) => `<link rel="preload" as="image" fetchpriority="high" ${src.replace('src=', 'href=').replace('srcset=', 'imagesrcset=').replace('sizes=', 'imagesizes=')}>`).join('\n')}
 <link rel="stylesheet" href="./site.css">
+${contactAssets('./')}
 <script type="application/ld+json">${JSON.stringify(structured).replaceAll('<', '\\u003c')}</script>
 <script>
   document.documentElement.classList.add('js')
@@ -85,6 +89,7 @@ ${highlights(posts)}
 </main>
 ${closing}
 ${feedPanel('./')}
+${contactDialog()}
 </body>
 </html>`,
 )

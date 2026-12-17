@@ -71,7 +71,28 @@ assert.equal(
   (html.match(/aria-disabled="true"/g) || []).length,
   socials.filter((s) => !s.href).length,
 )
-assert(html.includes('mailto:' + person.email))
+assert(html.includes(person.email) && html.includes('class="copy-email"'))
+new Script(read('contact.js'))
+assert(read('contact.css').includes('prefers-reduced-motion'))
+function checkContact(page) {
+  assert.doesNotMatch(page, /href="(?:mailto:|https?:\/\/mail\.google\.com)/i)
+  assert.equal((page.match(/<dialog id="contact-panel"/g) || []).length, 1)
+  assert(page.includes('aria-controls="contact-panel"') && page.includes('data-contact'))
+  assert(page.includes('contact.css"') && page.includes('contact.js"'))
+  for (const field of ['name', 'email', 'subject', 'message'])
+    assert.match(page, new RegExp('name="' + field + '"[^>]* required'))
+  assert(page.includes('name="botcheck"') && page.includes('name="access_key"'))
+  assert(page.includes('Send Message'))
+}
+for (const page of [
+  html,
+  read('blog/index.html'),
+  read('rss/index.html'),
+  read('games/index.html'),
+])
+  checkContact(page)
+assert(html.split('id="insights"')[1].split('</section>')[0].includes('data-contact'))
+assert(html.split('id="contact"')[1].split('</section>')[0].includes('data-contact'))
 assert(!html.includes('href="tel:'))
 assert(css.includes('prefers-reduced-motion'))
 new Script(read('shared.js'))
@@ -96,6 +117,7 @@ for (const game of games) {
   for (const flag of ['desktop', 'mobile', 'fullscreen'])
     assert.equal(typeof game[flag], 'boolean')
   const play = read(base + 'play.html')
+  checkContact(play)
   assert(
     play.includes('data-game="./' + game.html + '"') && play.includes(esc(game.instructions)),
   )
