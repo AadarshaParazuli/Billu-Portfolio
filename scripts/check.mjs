@@ -107,6 +107,10 @@ const shelf = read('games/index.html')
 new Script(read('arcade.js'))
 assert(!shelf.includes('<iframe') && !html.includes('<iframe'))
 assert(!html.includes('/thumbnail.webp') && html.includes('WANNA PLAY SOME GAMES?'))
+const playable = games.filter((game) => game.published)
+const cards = [...shelf.matchAll(/<article class="game( feature)?">\s*<a href="\.\/([\w-]+)\/play\.html"/g)]
+assert.deepEqual(cards.map((card) => card[2]), playable.map((game) => game.id))
+assert.deepEqual(cards.filter((card) => card[1]).map((card) => card[2]), playable.slice(0, 1).map((game) => game.id))
 for (const game of games) {
   const base = 'games/' + game.id + '/'
   const href = './' + game.id + '/play.html'

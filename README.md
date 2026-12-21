@@ -37,7 +37,7 @@ The form checks the fields, rejects a filled hidden bot field, blocks concurrent
 ### Add a game
 
 1. Make a folder such as `games/your-game/`. Use a unique lowercase ID with letters, numbers and hyphens. Put the working game export in that folder. Keep all relative asset paths. If a project requires its own build, export the playable static files first. Use `index.html` as the entry document or set another relative path in the manifest. The generated player reserves `play.html` at the root of the game folder.
-2. Open the game locally and play a round. Capture a real gameplay frame, crop to 16:9 without stretching and save a WebP around 960 × 540 as `thumbnail.webp`. A replacement cover can use the same name. Each of the five current images comes from its supplied game. SKYBREAK uses a crop from portrait gameplay.
+2. Open the game locally and play a round. Capture a real gameplay frame, crop to 16:9 without stretching and save a WebP around 960 × 540 as `thumbnail.webp`. A replacement cover can use the same name. Each cover comes from its supplied game. Most Wanted uses its original 1280 × 720 pursuit screenshot. SKYBREAK uses a crop from portrait gameplay.
 3. Duplicate an entry in [games.mjs](src/content/games.mjs). Set `id`, `title`, `genre`, `description`, `thumbnail`, `html`, `instructions`, `desktop`, `mobile`, `fullscreen` and `published`. The HTML and thumbnail paths are relative to the game's folder. Keep `published: false` until the export works. Array order sets the collection order. The first visible game is featured.
 4. Set `published: true` to include the game in your local build. Run `npm test`, then `npm run preview` if no server is already running. Check the card, keyboard, touch support, sound, fullscreen and the return link. Set the flag back to false and rebuild if a problem remains. This setting controls inclusion in the static output and does not upload anything.
 5. The player appears at `/games/your-game/play.html`. For a new file format, add the corresponding content type to [serve.mjs](scripts/serve.mjs) if needed. Use trusted games only. The same-origin iframe separates styles, input and audio while keeping local saves available. It is not a security sandbox. Give each game a unique local storage key.
@@ -48,6 +48,7 @@ Select **WANNA PLAY SOME GAMES?** in the contact section, then choose **Play now
 
 | Game | Controls |
 | --- | --- |
+| Most Wanted | Select Play and choose a mode. Use WASD or the arrow keys, Space to brake or drift, and Escape to pause. Touch controls are on screen. |
 | Kathmandu Rush | Choose a route and press Race. Use WASD, Space and Shift or on-screen driving controls. Turn the phone sideways. |
 | Street Run | Use the arrow keys or swipe. Press P to pause. |
 | Orbit Rush | Press Space, click or tap as the ship crosses the bright arc. |

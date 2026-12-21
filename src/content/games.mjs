@@ -1,6 +1,21 @@
 // Paths are relative to each game's folder in games/. Keep published false until tested.
 export const games = [
   {
+    id: 'most-wanted',
+    title: 'Most Wanted',
+    genre: 'Highway pursuit',
+    description:
+      'Slip through traffic, dodge police roadblocks and lose the patrols on your tail. Choose Endless Drive for a run without the chase.',
+    thumbnail: 'thumbnail.jpg',
+    html: 'index.html',
+    instructions:
+      'Select Play, then Most Wanted or Endless Drive. Use W or ↑ for gas, A/D or ←/→ to steer, S or ↓ to reverse and Space to brake or drift. Press Esc to pause. On a phone, hold the pedals and steering pads.',
+    desktop: true,
+    mobile: true,
+    fullscreen: true,
+    published: true,
+  },
+  {
     id: 'kathmandu-rush',
     title: 'Kathmandu Rush',
     genre: 'Racing',
