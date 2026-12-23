@@ -2,6 +2,10 @@
 
 [Website](https://aadarshaparazuli.github.io/Billu-Portfolio/) · [Insights & Thoughts](https://aadarshaparazuli.github.io/Billu-Portfolio/blog/) · [BILLU ARCADE](https://aadarshaparazuli.github.io/Billu-Portfolio/games/)
 
+## Update My Bookshelf
+
+Edit [src/content/books.json](src/content/books.json) and run `npm test` to rebuild both views. See [Bookshelf maintenance](BOOKSHELF.md) for status values, optional fields, cover sources and preview instructions.
+
 ## Write an article
 
 See the [Markdown publishing guide](PUBLISHING.md). Commits to main build and test the portfolio before GitHub Pages deploys the generated site. Only the contents of `dist` are deployed.

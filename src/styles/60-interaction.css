@@ -34,6 +34,7 @@
 .philosophy,
 .now,
 .insights,
+.bookshelf,
 .socials,
 .contact,
 .frames {
@@ -55,6 +56,7 @@
 .philosophy::before,
 .now::before,
 .insights::before,
+.bookshelf::before,
 .socials::before,
 .contact::before {
   content: '';

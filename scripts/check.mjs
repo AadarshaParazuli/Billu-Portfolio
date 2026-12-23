@@ -1,4 +1,5 @@
 import './build.mjs'
+import './test-bookshelf.mjs'
 import { games } from '../src/content/games.mjs'
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -88,6 +89,7 @@ for (const page of [
   html,
   read('blog/index.html'),
   read('rss/index.html'),
+  read('bookshelf/index.html'),
   read('games/index.html'),
 ])
   checkContact(page)

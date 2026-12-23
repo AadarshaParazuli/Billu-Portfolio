@@ -1,0 +1,254 @@
+[
+  {
+    "id": "rich-dad-poor-dad",
+    "order": 1,
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "status": "Completed",
+    "isbn": "9781612681139",
+    "cover": "https://covers.openlibrary.org/b/id/14675319-L.jpg"
+  },
+  {
+    "id": "the-psychology-of-money",
+    "order": 2,
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "status": "Currently Reading",
+    "isbn": "9780857197689",
+    "cover": "https://covers.openlibrary.org/b/id/15256769-L.jpg"
+  },
+  {
+    "id": "the-power-of-your-subconscious-mind",
+    "order": 3,
+    "title": "The Power of Your Subconscious Mind",
+    "author": "Joseph Murphy",
+    "status": "To Read",
+    "isbn": "9788192910963",
+    "cover": "https://covers.openlibrary.org/b/id/15146952-L.jpg"
+  },
+  {
+    "id": "think-and-grow-rich",
+    "order": 4,
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "status": "To Read",
+    "isbn": "9781585424337",
+    "cover": "https://covers.openlibrary.org/b/id/14830269-L.jpg"
+  },
+  {
+    "id": "the-richest-man-in-babylon",
+    "order": 5,
+    "title": "The Richest Man in Babylon",
+    "author": "George S. Clason",
+    "status": "To Read",
+    "isbn": "9780451205360",
+    "cover": "https://covers.openlibrary.org/b/id/292916-L.jpg"
+  },
+  {
+    "id": "i-will-teach-you-to-be-rich",
+    "order": 6,
+    "title": "I Will Teach You to Be Rich",
+    "author": "Ramit Sethi",
+    "status": "To Read",
+    "isbn": "9781523505746",
+    "cover": "https://covers.openlibrary.org/b/id/10089296-L.jpg"
+  },
+  {
+    "id": "the-millionaire-next-door",
+    "order": 7,
+    "title": "The Millionaire Next Door",
+    "author": "Thomas J. Stanley and William D. Danko",
+    "status": "To Read",
+    "isbn": "9780671015206",
+    "cover": "https://covers.openlibrary.org/b/id/9975209-L.jpg"
+  },
+  {
+    "id": "the-simple-path-to-wealth",
+    "order": 8,
+    "title": "The Simple Path to Wealth",
+    "author": "J. L. Collins",
+    "status": "To Read",
+    "isbn": "9781533667922",
+    "cover": "https://covers.openlibrary.org/b/id/10448941-L.jpg"
+  },
+  {
+    "id": "the-little-book-of-common-sense-investing",
+    "order": 9,
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "status": "To Read",
+    "isbn": "9781119404507",
+    "cover": "https://covers.openlibrary.org/b/id/15095436-L.jpg"
+  },
+  {
+    "id": "100m-offers",
+    "order": 10,
+    "title": "$100M Offers",
+    "author": "Alex Hormozi",
+    "status": "To Read",
+    "isbn": "9781737475736",
+    "cover": "https://covers.openlibrary.org/b/id/15269197-L.jpg"
+  },
+  {
+    "id": "the-e-myth-revisited",
+    "order": 11,
+    "title": "The E-Myth Revisited",
+    "author": "Michael E. Gerber",
+    "status": "To Read",
+    "isbn": "9780887307287",
+    "cover": "https://covers.openlibrary.org/b/id/14840294-L.jpg"
+  },
+  {
+    "id": "zero-to-one",
+    "order": 12,
+    "title": "Zero to One",
+    "author": "Peter Thiel with Blake Masters",
+    "status": "To Read",
+    "isbn": "9780753555194",
+    "cover": "https://covers.openlibrary.org/b/id/8788173-L.jpg"
+  },
+  {
+    "id": "spin-selling",
+    "order": 13,
+    "title": "SPIN Selling",
+    "author": "Neil Rackham",
+    "status": "To Read",
+    "isbn": "9780070511132",
+    "cover": "https://covers.openlibrary.org/b/id/55114-L.jpg"
+  },
+  {
+    "id": "ogilvy-on-advertising",
+    "order": 14,
+    "title": "Ogilvy on Advertising",
+    "author": "David Ogilvy",
+    "status": "To Read",
+    "isbn": "9780394729039",
+    "cover": "https://covers.openlibrary.org/b/id/254264-L.jpg"
+  },
+  {
+    "id": "positioning-the-battle-for-your-mind",
+    "order": 15,
+    "title": "Positioning: The Battle for Your Mind",
+    "author": "Al Ries and Jack Trout",
+    "status": "To Read",
+    "isbn": "9780071373586",
+    "cover": "https://covers.openlibrary.org/b/id/57434-L.jpg"
+  },
+  {
+    "id": "creativity-inc",
+    "order": 16,
+    "title": "Creativity, Inc.",
+    "author": "Ed Catmull with Amy Wallace",
+    "status": "To Read",
+    "isbn": "9780812993011",
+    "cover": "https://covers.openlibrary.org/b/id/14605041-L.jpg"
+  },
+  {
+    "id": "the-hard-thing-about-hard-things",
+    "order": 17,
+    "title": "The Hard Thing About Hard Things",
+    "author": "Ben Horowitz",
+    "status": "To Read",
+    "isbn": "9780062273208",
+    "cover": "https://covers.openlibrary.org/b/id/15051998-L.jpg"
+  },
+  {
+    "id": "business-adventures",
+    "order": 18,
+    "title": "Business Adventures",
+    "author": "John Brooks",
+    "status": "To Read",
+    "isbn": "9781497644892",
+    "cover": "https://covers.openlibrary.org/b/id/11511175-L.jpg"
+  },
+  {
+    "id": "the-goal",
+    "order": 19,
+    "title": "The Goal",
+    "author": "Eliyahu M. Goldratt and Jeff Cox",
+    "status": "To Read",
+    "isbn": "9780884271789",
+    "cover": "https://covers.openlibrary.org/b/id/15105706-L.jpg"
+  },
+  {
+    "id": "the-effective-executive",
+    "order": 20,
+    "title": "The Effective Executive",
+    "author": "Peter F. Drucker",
+    "status": "To Read",
+    "isbn": "9780060833459",
+    "cover": "https://covers.openlibrary.org/b/id/37442-L.jpg"
+  },
+  {
+    "id": "high-output-management",
+    "order": 21,
+    "title": "High Output Management",
+    "author": "Andrew S. Grove",
+    "status": "To Read",
+    "isbn": "9780679762881",
+    "cover": "https://covers.openlibrary.org/b/id/12722803-L.jpg"
+  },
+  {
+    "id": "good-strategy-bad-strategy",
+    "order": 22,
+    "title": "Good Strategy/Bad Strategy",
+    "author": "Richard Rumelt",
+    "status": "To Read",
+    "isbn": "9780307886231",
+    "cover": "https://covers.openlibrary.org/b/id/15104767-L.jpg"
+  },
+  {
+    "id": "the-outsiders",
+    "order": 23,
+    "title": "The Outsiders",
+    "author": "William N. Thorndike",
+    "status": "To Read",
+    "isbn": "9781422162675",
+    "cover": "https://covers.openlibrary.org/b/id/9145342-L.jpg"
+  },
+  {
+    "id": "crossing-the-chasm",
+    "order": 24,
+    "title": "Crossing the Chasm",
+    "author": "Geoffrey A. Moore",
+    "status": "To Read",
+    "isbn": "9780062292988",
+    "cover": "https://covers.openlibrary.org/b/id/7318840-L.jpg"
+  },
+  {
+    "id": "the-innovators-dilemma",
+    "order": 25,
+    "title": "The Innovator’s Dilemma",
+    "author": "Clayton M. Christensen",
+    "status": "To Read",
+    "isbn": "9781633691780",
+    "cover": "https://covers.openlibrary.org/b/id/8142999-L.jpg"
+  },
+  {
+    "id": "7-powers",
+    "order": 26,
+    "title": "7 Powers",
+    "author": "Hamilton Helmer",
+    "status": "To Read",
+    "isbn": "9780998116310",
+    "cover": "https://covers.openlibrary.org/b/id/10208801-L.jpg"
+  },
+  {
+    "id": "a-random-walk-down-wall-street",
+    "order": 27,
+    "title": "A Random Walk Down Wall Street",
+    "author": "Burton G. Malkiel",
+    "status": "To Read",
+    "isbn": "9780393358384",
+    "cover": "https://covers.openlibrary.org/b/id/10328035-L.jpg"
+  },
+  {
+    "id": "the-intelligent-investor",
+    "order": 28,
+    "title": "The Intelligent Investor",
+    "author": "Benjamin Graham",
+    "status": "To Read",
+    "isbn": "9780060555665",
+    "cover": "https://covers.openlibrary.org/b/id/15088192-L.jpg"
+  }
+]

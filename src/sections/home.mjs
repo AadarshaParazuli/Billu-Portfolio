@@ -12,6 +12,7 @@ export const routes = [
   ['currently', 'Currently'],
   ['future', 'Looking ahead'],
   ['insights', 'Insights'],
+  ['bookshelf', 'Bookshelf'],
   ['socials', 'Socials'],
   ['contact', 'Contact'],
 ]
@@ -24,7 +25,7 @@ const nav = (menu = false) =>
     .filter(
       ([id]) =>
         menu ||
-        ['about', 'journey', 'frames', 'interests', 'insights', 'socials', 'contact'].includes(
+        ['about', 'journey', 'frames', 'interests', 'insights', 'bookshelf', 'socials', 'contact'].includes(
           id,
         ),
     )

@@ -9,7 +9,7 @@ function mountStory() {
   const frames = one('.frames'),
     atmosphere = one('.atmosphere')
   const phrase = one('.philosophy blockquote')
-  const stages = all('.about,.journey,.business,.markets,.philosophy,.now,.insights,.socials,.contact')
+  const stages = all('.about,.journey,.business,.markets,.philosophy,.now,.insights,.bookshelf,.socials,.contact')
   const mobile = matchMedia('(max-width:700px)')
   let step = -1
   let frame = 0

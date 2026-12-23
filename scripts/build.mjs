@@ -1,3 +1,4 @@
+import { bookshelfHome, bookDialog, shelfPage } from '../src/bookshelf/views.mjs'
 import { contactAssets, contactDialog } from '../src/contact/views.mjs'
 import { buildBlog } from './blog.mjs'
 import { site, cover } from '../src/blog/articles.mjs'
@@ -27,6 +28,11 @@ for (const [dir, ext] of [
   writeFileSync('dist/site.' + ext, ext === 'js' ? `(() => {\n'use strict'\n${body}\n})()` : body)
 }
 
+mkdirSync('dist/bookshelf', { recursive: true })
+writeFileSync('dist/bookshelf.css', ['00-base', '47-bookshelf', '99-motion']
+  .map(file => readFileSync('src/styles/' + file + '.css', 'utf8')).join('\n'))
+cpSync('src/bookshelf/client.js', 'dist/bookshelf.js')
+writeFileSync('dist/bookshelf/index.html', shelfPage())
 const posts = buildBlog()
 const title = esc(person.name + ' — ' + person.role)
 const description = esc(person.description)
@@ -78,6 +84,7 @@ ${contactAssets('./')}
 </script>
 <script defer src="./shared.js"></script>
 <script defer src="./site.js"></script>
+<script defer src="./bookshelf.js"></script>
 </head>
 <body>
 ${header}
@@ -86,8 +93,10 @@ ${home}
 ${story}
 ${focus}
 ${highlights(posts)}
+${bookshelfHome()}
 </main>
 ${closing}
+${bookDialog}
 ${feedPanel('./')}
 ${contactDialog()}
 </body>
