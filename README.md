@@ -2,6 +2,14 @@
 
 [Website](https://aadarshaparazuli.github.io/Billu-Portfolio/) · [Insights & Thoughts](https://aadarshaparazuli.github.io/Billu-Portfolio/blog/) · [BILLU ARCADE](https://aadarshaparazuli.github.io/Billu-Portfolio/games/)
 
+## Update What I’m Working On
+
+Edit [src/content/priorities.mjs](src/content/priorities.mjs). Change `title` and `description` directly. Use a unique lowercase, hyphenated `id` for each new entry. Lower `order` values appear first. The visible rows are numbered automatically.
+
+Add both `linkLabel` and `href` for a link within the site, using a relative destination such as `./bookshelf/` or `./games/`. Omit both for plain text. Remove an entry or set `visible: false` to hide it from the page. Keep private material out of the source, which is public on GitHub.
+
+Run `npm test` to rebuild and check the site. Run `npm run preview` and visit [the priorities section](http://127.0.0.1:4173/#priorities) locally. Pushing to main publishes the site.
+
 ## Update My Bookshelf
 
 Edit [src/content/books.json](src/content/books.json) and run `npm test` to rebuild both views. See [Bookshelf maintenance](BOOKSHELF.md) for status values, optional fields, cover sources and preview instructions.

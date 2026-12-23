@@ -217,6 +217,12 @@
 .bar.fixed .links {
   font-size: 0.88rem;
 }
+/* Keep the expanded navigation clear of the wordmark above the compact layout. */
+@media (min-width: 1121px) and (max-width: 1280px) {
+  .bar .links {
+    gap: clamp(1.55vw, 10vw - 94px, 2.65vw);
+  }
+}
 .bar.visible {
   position: fixed;
   background: var(--forest);

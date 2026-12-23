@@ -1,6 +1,7 @@
 import { esc, index, pad, para, icon, currents } from '../components.mjs'
 import { person, quotes } from '../content/profile.mjs'
 import { milestones, education, background, photographs } from '../content/journey.mjs'
+import { workingOn } from './priorities.mjs'
 
 const about = `<section class="about spread" id="about" aria-labelledby="intro-line">
   ${index(1, 'About me')}
@@ -17,7 +18,7 @@ const detail = (name, body) => `<details>
 </details>`
 
 const career = `<section class="journey spread" id="journey" aria-labelledby="career-title">
-  ${index(2, 'Career & experience')}
+  ${index(3, 'Career & experience')}
   <h2 id="career-title" data-in>My <em>journey.</em></h2>
   <div class="timeline">
     <div class="dial" aria-hidden="true">
@@ -61,7 +62,7 @@ function photo(n) {
 const gallery = `<section class="frames" id="frames" aria-labelledby="frames-title">
   <div class="atmosphere" aria-hidden="true">${currents()}</div>
   <div class="folio">
-    ${index(3, 'Photographs')}
+    ${index(4, 'Photographs')}
     <h2 id="frames-title" data-in>Life <em>in frames.</em></h2>
     <div class="pair first">${photo(1)}${photo(2)}</div>
     <div class="pair middle">${photo(3)}
@@ -75,4 +76,4 @@ const gallery = `<section class="frames" id="frames" aria-labelledby="frames-tit
   </div>
 </section>`
 
-export const story = about + career + gallery
+export const story = about + workingOn + career + gallery

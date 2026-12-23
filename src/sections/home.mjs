@@ -4,6 +4,7 @@ import { person } from '../content/profile.mjs'
 export const routes = [
   ['home', 'Home'],
   ['about', 'About'],
+  ['priorities', 'Priorities'],
   ['journey', 'Journey'],
   ['frames', 'Photographs'],
   ['interests', 'Interests'],
@@ -25,7 +26,7 @@ const nav = (menu = false) =>
     .filter(
       ([id]) =>
         menu ||
-        ['about', 'journey', 'frames', 'interests', 'insights', 'bookshelf', 'socials', 'contact'].includes(
+        ['about', 'priorities', 'journey', 'frames', 'interests', 'insights', 'bookshelf', 'socials', 'contact'].includes(
           id,
         ),
     )

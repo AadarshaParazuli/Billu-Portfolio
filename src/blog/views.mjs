@@ -76,7 +76,7 @@ function previews(posts, base, location) {
 
 export function highlights(posts) {
   return `<section class="spread insights" id="insights" aria-labelledby="writing">
-    ${index(8, 'Writing')}
+    ${index(9, 'Writing')}
     <div class="journal-intro">
       <div><h2 id="writing" data-in>${label}</h2>
         ${!posts.length ? '<p class="waiting" data-in>No articles published yet.</p>' : ''}

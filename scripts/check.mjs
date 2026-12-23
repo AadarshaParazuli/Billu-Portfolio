@@ -1,5 +1,6 @@
 import './build.mjs'
 import './test-bookshelf.mjs'
+import './test-priorities.mjs'
 import { games } from '../src/content/games.mjs'
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'

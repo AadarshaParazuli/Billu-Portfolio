@@ -433,7 +433,7 @@ footer.journal-bar {
     gap: 1.05em;
   }
 }
-/* Section 08 and the shared subscription dialog. */
+/* Insights and the shared subscription dialog. */
 .explore {
   position: relative;
   isolation: isolate;

@@ -28,6 +28,7 @@
   }
 }
 .about,
+.priorities,
 .journey,
 .business,
 .markets,
@@ -50,6 +51,7 @@
   background: var(--forest);
 }
 .about::before,
+.priorities::before,
 .journey::before,
 .business::before,
 .markets::before,

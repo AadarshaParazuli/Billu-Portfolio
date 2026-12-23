@@ -32,8 +32,8 @@ export const socials = [
   {
     id: 'x',
     name: 'X / Twitter',
-    handle: '@AdarshaParazuli',
-    href: 'https://x.com/AdarshaParazuli',
+    handle: '@AadarshaBillu',
+    href: 'https://x.com/AadarshaBillu',
   },
   {
     id: 'discord',

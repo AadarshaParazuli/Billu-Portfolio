@@ -86,7 +86,7 @@ export function bookshelfHome({ current, done, queue } = library) {
     <h3 class="kicker" data-in>${slash}${heading}</h3>${grid(list, true)}</div>`
       : ''
   return `<section class="spread bookshelf" id="bookshelf" aria-labelledby="reading-title">
-    ${index(9, 'Reading')}
+    ${index(10, 'Reading')}
     <div class="shelf-intro"><h2 id="reading-title" data-in>My <em>Bookshelf</em></h2>
     <p data-in>A collection of books shaping the way I think about money, business, strategy, and life.</p></div>
     <div class="shelf-pair">${group('Currently Reading', current, 'reading-now')}${group('Completed Books', done.slice(-3), 'reading-done')}</div>

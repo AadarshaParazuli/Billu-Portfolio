@@ -17,7 +17,7 @@ function social({ id, name, href, handle }) {
 
 export const closing = `<footer>
   <section id="socials" class="socials spread" aria-labelledby="find">
-    ${index(10, 'Socials')}
+    ${index(11, 'Socials')}
     <h2 id="find" data-in>Find me <em>online.</em></h2>
     <div class="networks">${socials.map(social).join('')}</div>
   </section>

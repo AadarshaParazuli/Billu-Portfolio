@@ -9,7 +9,7 @@ function mountStory() {
   const frames = one('.frames'),
     atmosphere = one('.atmosphere')
   const phrase = one('.philosophy blockquote')
-  const stages = all('.about,.journey,.business,.markets,.philosophy,.now,.insights,.bookshelf,.socials,.contact')
+  const stages = all('.about,.priorities,.journey,.business,.markets,.philosophy,.now,.insights,.bookshelf,.socials,.contact')
   const mobile = matchMedia('(max-width:700px)')
   let step = -1
   let frame = 0
@@ -65,30 +65,53 @@ function mountStory() {
     instance.oncancel = clear
   }
   const pending = new WeakMap()
+  const above = new WeakSet()
   const enter = new IntersectionObserver(
     (batch) => {
       let order = 0
       for (const { target: el, isIntersecting, boundingClientRect: r } of batch) {
+        const priority = el.closest('.priorities')
         if (!isIntersecting) {
-          // Rearm only after backing up past the start of the section.
-          if (r.top > innerHeight * 0.95) pending.delete(el)
+          // Priority rows can enter from either edge. Keep the original behavior elsewhere.
+          if (priority) {
+            if (r.bottom <= 0) above.add(el)
+            else above.delete(el)
+          }
+          if (priority || r.top > innerHeight * 0.95) pending.delete(el)
           continue
         }
-        if (reduced.matches || pending.has(el) || r.bottom < 0 || r.top < -30) continue
+        if (reduced.matches || pending.has(el) || r.bottom < 0 || (!priority && r.top < -30)) continue
         pending.set(el, true)
+        // A large wheel step can place the entire row on screen in a single frame.
+        const fromTop = above.has(el)
         const delay = Math.min(order++, 3) * motion.step
-        if (el.matches('h2:not(.eyebrow),blockquote')) {
+        if (el.matches('.priority')) {
+          if (el.matches(':focus-within')) continue
+          const parts = Array.from(el.children)
+          if (fromTop) parts.reverse()
+          parts.forEach((part, i) => {
+            play(
+              part,
+              [
+                { opacity: 0, transform: 'translateY(' + (fromTop ? -14 : 18) + 'px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              { duration: motion.normal, delay: delay + i * motion.step * 1.5, fill: 'backwards' },
+            )
+          })
+        } else if (el.matches('h2:not(.eyebrow),blockquote')) {
           const quote = el.matches('blockquote'),
             closing = el.id === 'connect'
           const pieces = all('.word', el)
+          if (fromTop) pieces.reverse()
           pieces.forEach((word, i) => {
             const offset = i * Math.min(quote ? 44 : 85, 400 / pieces.length)
             play(
               word,
               [
                 {
-                  clipPath: 'inset(-10% -15% 105% -15%)',
-                  translate: '0 ' + (quote ? '36%' : '68%'),
+                  clipPath: fromTop ? 'inset(105% -15% -10% -15%)' : 'inset(-10% -15% 105% -15%)',
+                  translate: '0 ' + (fromTop ? '-46%' : quote ? '36%' : '68%'),
                   rotate: quote ? '0deg' : closing ? '-4deg' : '1.5deg',
                   opacity: 0.12,
                 },
