@@ -46,33 +46,43 @@ const career = `<section class="journey spread" id="journey" aria-labelledby="ca
   </div>
 </section>`
 
-function photo(n) {
-  const [name, w, h, caption, alt, width, rate] = photographs[n - 1]
+function photo([name, w, h, caption, alt, focus = {}, rate = 0], i) {
+  const n = i + 1
+  const { x = 50, y = 50, fit = 'cover' } = focus
+  const contained = fit === 'contain'
+  const title = esc(caption)
   const path = './assets/img/' + name
-  return `<figure class="shot shot-${n}" style="--width:${width}%" data-shift="${rate}">
+  // Limit cursor travel near the edges, where the zoom leaves less spare image.
+  const travel = (p) => Math.min(p, 100 - p) / 50
+  // A landscape crop needs enough pixels for the full width behind the frame.
+  const scale = contained ? 1 : Math.max(1, (w / h) / (4 / 5))
+  const size = (vw) => Math.ceil(vw * scale * 1.043) + 'vw'
+  return `<figure class="shot shot-${n}${contained ? ' matted' : ''}" data-shift="${rate}"
+      style="--focus:${x}% ${y}%;--pan-x:${travel(x)};--pan-y:${travel(y)}">
     <div class="print" data-in>
       <img loading="lazy" decoding="async" width="${w}" height="${h}" alt="${esc(alt)}"
         src="${path}.jpeg" srcset="${path}-560.webp 560w, ${path}.jpeg ${w}w"
-        sizes="(max-width:700px) ${width > 38 ? '94' : '74'}vw, ${width}vw">
+        sizes="(min-width:1200px) ${size(21)}, (min-width:600px) ${size(44)}, ${size(90)}">
+      <span class="viewfinder" aria-hidden="true"></span>
     </div>
-    <figcaption><span>${pad(n)}</span> ${esc(caption)}</figcaption>
+    <figcaption>
+      <span class="shot-number">${pad(n)}</span>
+      <span class="shot-title">${title}<span aria-hidden="true">${title}</span></span>
+    </figcaption>
   </figure>`
 }
 
+const prints = photographs.map(photo)
 const gallery = `<section class="frames" id="frames" aria-labelledby="frames-title">
   <div class="atmosphere" aria-hidden="true">${currents()}</div>
   <div class="folio">
     ${index(4, 'Photographs')}
     <h2 id="frames-title" data-in>Life <em>in frames.</em></h2>
-    <div class="pair first">${photo(1)}${photo(2)}</div>
-    <div class="pair middle">${photo(3)}
-      <div class="aside">
-        <blockquote data-in>“${esc(quotes.gallery).replace('different lens.', '<em>different lens.</em>')}”</blockquote>
-        ${photo(4)}
-      </div>
+    <div class="photo-grid">
+      ${prints.slice(0, 4).join('')}
+      <blockquote data-in>“${esc(quotes.gallery).replace('different lens.', '<em>different lens.</em>')}”</blockquote>
+      ${prints.slice(4).join('')}
     </div>
-    <div class="pair dusk">${photo(5)}${photo(6)}</div>
-    <div class="pair last">${photo(7)}${photo(8)}</div>
   </div>
 </section>`
 

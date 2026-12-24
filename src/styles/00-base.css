@@ -149,22 +149,11 @@ svg {
   border-color: var(--lime);
   color: var(--forest);
 }
-.bill {
-  width: clamp(121px, 10vw, 206px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.bill .brand-symbol {
-  width: 22%;
-  flex: none;
-}
-.bill .brand-word {
-  width: 73%;
-  flex: none;
-}
-.mark-accent {
-  fill: var(--lime);
+.site-mark {
+  width: clamp(44px, 3.7vw, 68px);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
 }
 .kicker,
 .chapter,

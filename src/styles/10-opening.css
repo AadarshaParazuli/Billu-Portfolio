@@ -2,6 +2,9 @@
 .intro {
   display: none;
 }
+.opening {
+  --handoff: 0.98s;
+}
 .opening .intro {
   position: fixed;
   inset: 0;
@@ -10,58 +13,55 @@
   background: var(--forest);
   pointer-events: none;
   z-index: 15;
-  animation: peel 0.72s 1.19s var(--ease) both;
+  animation: lift-cover 0.62s var(--handoff) cubic-bezier(0.72, 0, 0.18, 1) both;
 }
-.intro-brand .bill {
-  width: min(64vw, 55svh, 510px);
-  color: var(--paper);
+.intro-brand {
+  width: min(clamp(128px, 16vw, 216px), 40svh);
+  height: auto;
+  animation:
+    settle-mark 0.88s var(--ease) both,
+    release-mark 0.29s var(--handoff) ease-in forwards;
 }
-.intro-brand .brand-symbol {
-  animation: open-aperture 0.94s both;
+.intro-brand mask path {
+  stroke-dasharray: 1 1;
+  animation: write-mark 0.36s cubic-bezier(0.35, 0, 0.2, 1) both;
 }
-.intro-brand .brand-word {
-  animation: set-wordmark 0.61s 0.5s var(--ease) both;
+.intro-brand .upper {
+  animation-delay: 0.195s;
+  animation-duration: 0.44s;
 }
-@keyframes open-aperture {
-  0% {
-    transform: translateX(177.27%) scale(0.52) rotate(-74deg);
-    opacity: 0;
-    animation-timing-function: var(--ease);
-  }
-  40%,
-  50% {
-    transform: translateX(177.27%) scale(1) rotate(0);
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.52, 0.02, 0.13, 1);
-  }
-  100% {
-    transform: none;
-  }
+.intro-brand .lower {
+  animation-delay: 0.44s;
 }
-@keyframes set-wordmark {
+.intro-brand mask rect {
+  animation: finish-mark 0.15s 0.68s both;
+}
+@keyframes write-mark {
   from {
-    clip-path: inset(0 100% 0 0);
-    translate: -6% 0;
-    opacity: 0;
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+  }
+  14% {
+    stroke-opacity: 1;
   }
   to {
-    clip-path: inset(0);
-    translate: 0;
-    opacity: 1;
+    stroke-dashoffset: 0;
   }
 }
-@keyframes peel {
-  0% {
-    clip-path: inset(0);
-    background: var(--forest);
-  }
-  45% {
-    background: var(--moss);
-  }
-  99% {
-    visibility: visible;
-  }
-  100% {
+@keyframes finish-mark {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes settle-mark {
+  from { transform: translateY(7%) scale(0.9); }
+  to { transform: none; }
+}
+@keyframes release-mark {
+  to { transform: translateY(-14%) scale(0.97); opacity: 0; }
+}
+@keyframes lift-cover {
+  from { clip-path: inset(0); }
+  to {
     clip-path: inset(0 0 100%);
     visibility: hidden;
   }
@@ -211,13 +211,13 @@
 .bar.visible {
   transform: none;
 }
-.bar.fixed .bill {
-  width: 90px;
+.bar.fixed .site-mark {
+  width: 44px;
 }
 .bar.fixed .links {
   font-size: 0.88rem;
 }
-/* Keep the expanded navigation clear of the wordmark above the compact layout. */
+/* Keep the expanded navigation clear of the logo above the compact layout. */
 @media (min-width: 1121px) and (max-width: 1280px) {
   .bar .links {
     gap: clamp(1.55vw, 10vw - 94px, 2.65vw);
@@ -273,9 +273,6 @@
   }
   .bar {
     padding-block: calc(var(--edge) - 6px);
-  }
-  .bar .bill {
-    width: 108px;
   }
   html:not(.menu-on) .bar {
     position: static;

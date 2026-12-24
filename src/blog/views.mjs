@@ -1,5 +1,5 @@
 import { contactAssets, contactButton, contactDialog } from '../contact/views.mjs'
-import { esc, icon, index, mark, slash } from '../components.mjs'
+import { esc, icon, index, framedMark, faviconLink, slash } from '../components.mjs'
 import { person } from '../content/profile.mjs'
 import { categories, cover, site } from './articles.mjs'
 
@@ -127,14 +127,14 @@ ${post ? `<meta property="article:published_time" content="${post.date}"><meta p
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${esc(image)}">
 ${discovery(base)}
-<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+${faviconLink(base)}
 <link rel="stylesheet" href="${base}journal.css">${preview ? '<link rel="stylesheet" href="./preview.css">' : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')}</script>
 ${contactAssets(base)}
 <script defer src="${base}shared.js"></script><script defer src="${base}journal.js"></script>
 </head><body class="journal">
 <a href="#reading" class="skip">Skip to content</a>
-<header class="journal-bar"><a data-page aria-label="Billu, home" href="${base}index.html#home">${mark}</a>
+<header class="journal-bar"><a data-page aria-label="Billu, home" href="${base}index.html#home">${framedMark}</a>
 <nav aria-label="Blog navigation">${navigation}</nav></header>
 <main id="reading">${body}</main>
 <footer class="journal-bar"><span>© ${esc(person.name)}</span>${post ? '' : contactButton()}${preview ? `<a class="journal-link" href="#reading">Back to top ${icon('up')}</a>` : rssLink(base)}</footer>

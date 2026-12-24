@@ -1,6 +1,7 @@
 import './build.mjs'
 import './test-bookshelf.mjs'
 import './test-priorities.mjs'
+import './test-brand.mjs'
 import { games } from '../src/content/games.mjs'
 import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -20,10 +21,8 @@ for (const page of [html, read('blog/index.html')]) {
   assert(page.includes('SUBSCRIBE TO INSIGHTS'))
   assert(page.includes('aria-controls="feed-panel"') && page.includes('<dialog id="feed-panel"'))
   assert(page.includes('type="application/rss+xml"') && page.includes('data-feed-copy'))
-  assert(page.includes('feed.js"') && page.includes('class="brand-word"'))
+  assert(page.includes('feed.js"'))
 }
-for (const file of ['billu', 'symbol', 'favicon'])
-  assert(read('assets/' + file + '.svg').includes('viewBox='))
 assert(html.includes('id="insights"') && html.includes('hero_03_helmet'))
 assert(
   html.indexOf('id="future"') < html.indexOf('id="insights"') &&

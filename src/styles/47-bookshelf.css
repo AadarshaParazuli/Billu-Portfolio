@@ -541,9 +541,6 @@ html:has(#book-dialog[open]) {
   .book-tools button span {
     flex: none;
   }
-  .library > header .bill {
-    width: 98px;
-  }
   .library > footer {
     gap: 8px 22px;
   }

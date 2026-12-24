@@ -7,6 +7,7 @@ import { buildArcade } from './arcade.mjs'
 import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs'
 import { person, socials } from '../src/content/profile.mjs'
 import { esc } from '../src/components.mjs'
+import { favicon, faviconLink } from '../src/brand.mjs'
 import { heroSrc, header, home } from '../src/sections/home.mjs'
 import { story } from '../src/sections/story.mjs'
 import { focus } from '../src/sections/focus.mjs'
@@ -14,6 +15,7 @@ import { closing } from '../src/sections/closing.mjs'
 
 mkdirSync('dist', { recursive: true })
 cpSync('assets', 'dist/assets', { recursive: true })
+writeFileSync('dist/assets/favicon.svg', favicon)
 cpSync('src/shared.js', 'dist/shared.js')
 cpSync('src/contact/contact.css', 'dist/contact.css')
 cpSync('src/contact/contact.js', 'dist/contact.js')
@@ -67,7 +69,7 @@ ${discovery('./')}
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
-<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+${faviconLink('./')}
 <link rel="preload" href="./assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 ${heroSrc.map((src) => `<link rel="preload" as="image" fetchpriority="high" ${src.replace('src=', 'href=').replace('srcset=', 'imagesrcset=').replace('sizes=', 'imagesizes=')}>`).join('\n')}
 <link rel="stylesheet" href="./site.css">

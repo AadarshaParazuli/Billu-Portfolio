@@ -61,6 +61,8 @@ export const background = [
   ],
 ]
 
+// Each frame keeps its original dimensions, caption and alt text. Set x/y
+// from 0 to 100 for the crop and zoom anchor. Use fit: 'contain' for groups.
 export const photographs = [
   [
     'gallery_01_fpv_drone',
@@ -68,7 +70,7 @@ export const photographs = [
     720,
     'A different perspective.',
     'Aadarsha operating an FPV drone above a forested valley',
-    63,
+    { x: 44, y: 42 },
     0.075,
   ],
   [
@@ -77,7 +79,7 @@ export const photographs = [
     1280,
     'Beyond the usual.',
     'Aadarsha at the foot of a wind turbine under low clouds',
-    25,
+    { x: 46, y: 98 },
     -0.055,
   ],
   [
@@ -86,7 +88,7 @@ export const photographs = [
     1350,
     'Life on the road.',
     'Black-and-white portrait holding a helmet beside a motorcycle',
-    33,
+    { x: 66, y: 11 },
     0.035,
   ],
   [
@@ -95,7 +97,7 @@ export const photographs = [
     1280,
     'Moments away.',
     'Aadarsha sitting in a round boat on calm water',
-    28,
+    { x: 50, y: 78 },
     -0.06,
   ],
   [
@@ -104,16 +106,16 @@ export const photographs = [
     1280,
     'After hours.',
     'Aadarsha in profile by a river at dusk',
-    23,
+    { x: 47, y: 48 },
     0.04,
   ],
   [
-    'gallery_06_trekking',
-    1280,
-    720,
-    'Out on the trail.',
-    'Aadarsha trekking with outstretched arms against wooded hills',
-    64,
+    'gallery_06_trail_portrait',
+    1440,
+    1920,
+    'Head in the clouds.',
+    'Aadarsha smiling in sunglasses and a black jacket under a cloudy sky',
+    { x: 51, y: 14 },
     -0.025,
   ],
   [
@@ -122,7 +124,7 @@ export const photographs = [
     854,
     'A professional milestone.',
     'Aadarsha receiving an award on stage',
-    49,
+    { x: 50, y: 50, fit: 'contain' },
     0.05,
   ],
   [
@@ -131,7 +133,7 @@ export const photographs = [
     1280,
     'The person behind the work.',
     'Aadarsha sitting on a green bench under trees',
-    29,
+    { x: 14, y: 74 },
     -0.04,
   ],
 ]

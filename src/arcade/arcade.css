@@ -526,9 +526,6 @@ html:has(.player) {
   .arc-bar {
     padding: 14px 0;
   }
-  .arc-bar .bill {
-    width: 86px;
-  }
   .back,
   .expand {
     font-size: 0.69rem;
@@ -615,8 +612,5 @@ html:has(.player) {
 @media (max-width: 350px) {
   .arcade .back {
     letter-spacing: 0.012em;
-  }
-  .arcade .bill {
-    width: 73px;
   }
 }

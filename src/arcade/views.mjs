@@ -1,5 +1,5 @@
 import { contactAssets, contactButton, contactDialog } from '../contact/views.mjs'
-import { esc, icon, mark, pad, slash } from '../components.mjs'
+import { esc, icon, mark, faviconLink, pad, slash } from '../components.mjs'
 const arrowBack =
   '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12H2m9-9-9 9 9 9"/></svg>'
 const play =
@@ -43,7 +43,7 @@ function page(path, title, mode, body) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="theme-color" content="#202419">
-<link rel="icon" href="${path}assets/favicon.svg" type="image/svg+xml">
+${faviconLink(path)}
 <link rel="preload" href="${path}assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${path}arcade.css">
 ${contactAssets(path)}

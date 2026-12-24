@@ -24,13 +24,19 @@ Edit the source and run `npm run build` from this folder. Changes under `dist` a
 
 ### Replace the logo
 
-[symbol.svg](assets/symbol.svg) and [billu.svg](assets/billu.svg) are separate transparent vector assets. The loader introduces the symbol before revealing the wordmark. Both are inlined in the site, blog and arcade navigation. Keep the SVG classes and view boxes when updating the paths. [favicon.svg](assets/favicon.svg) uses the symbol alone.
+[billu.svg](assets/billu.svg) is the transparent lime logo used on the footer, loading screen, bookshelf and arcade. [billu-bg.svg](assets/billu-bg.svg) includes the forest background for the homepage header, blog, articles, RSS preview and favicon. [brand.mjs](src/brand.mjs) keeps the drawing intact and adjusts the space around it. The build generates `dist/assets/favicon.svg` and inlines the logo in each page that uses it.
+
+The introductory mask follows the shape of the B. Its timing is in [10-opening.css](src/styles/10-opening.css). Open the homepage without a URL fragment in a fresh tab to preview the first visit. Returning visitors in the same tab, direct section links and reduced-motion visitors skip the introduction.
 
 ### Edit profiles and personal information
 
 The `socials` list in [profile.mjs](src/content/profile.mjs) sets the order, displayed `handle` and destination `href`. Keep the existing IDs for icon selection. Leave a URL empty to disable it. The same list supplies the Person metadata. All six supplied profiles are active, with Discord second. The email address is `person.email`. The email button opens the shared contact form. The copy button selects the address for manual copying if clipboard access is blocked.
 
 [journey.mjs](src/content/journey.mjs) holds milestones, education, the creative background and photo captions. The Experience selector reuses the original milestones. My Journey Education keeps the label “Early on” because its dates are unconfirmed. Design studies have only a supplied start year. [interests.mjs](src/content/interests.mjs) contains the business and market sections.
+
+### Adjust a gallery photograph
+
+Edit the `photographs` list in [journey.mjs](src/content/journey.mjs). Each entry keeps the source width and height. Its `{ x, y }` percentages set the crop and hover anchor inside a 4:5 frame. Use a smaller `y` to retain more sky or headroom, or a larger `x` to favor the right side of a landscape. For a wide group photo, use `{ x: 50, y: 50, fit: 'contain' }` to show the entire photograph. Run `npm test` to rebuild and check the site.
 
 ### Contact form and Web3Forms
 
@@ -86,6 +92,6 @@ When a preview is already running on port 4173, use a second port for developmen
 
 The site keeps native scrolling. [shared.js](src/shared.js) coordinates pointer updates, timing, page navigation and visibility. [15-interactions.js](src/motion/15-interactions.js) provides automatic desktop selection and tap controls. Use Tab to reach a category, then arrow keys, Home or End. With JavaScript off, native disclosure elements remain. [20-scroll.js](src/motion/20-scroll.js) coordinates headings, the timeline, images and quotations. Hovering over a photo scales the image to 1.043 within its frame. [60-interaction.css](src/styles/60-interaction.css) holds the motion styling.
 
-The Billu wordmark and interactive portrait sit on warm ivory paper (`#F2F1E7`). The chapter backgrounds alternate between cream (`#E5E5D6`), deep olive (`#303426`) and forest (`#202419`). The lime accent (`#D4FC19`) marks the surname, the timeline position and key controls. Original contour drawings recur behind the portrait, in the gallery and at the close. Edit the palette in [00-base.css](src/styles/00-base.css).
+The Billu logo and interactive portrait sit on warm ivory paper (`#F2F1E7`). The chapter backgrounds alternate between cream (`#E5E5D6`), deep olive (`#303426`) and forest (`#202419`). The lime accent (`#D4FC19`) marks the surname, the timeline position and key controls. Original contour drawings recur behind the portrait, in the gallery and at the close. Edit the palette in [00-base.css](src/styles/00-base.css).
 
 The local typefaces are Anton, Mona Sans and Bodoni Moda. Their SIL Open Font License files are in [assets/fonts](assets/fonts).

@@ -301,23 +301,49 @@ details[open] .details-body {
   padding-bottom: calc(var(--space) * 1.32);
 }
 .frames .chapter,
-.frames figcaption span {
+.frames .shot-number {
   color: var(--lime);
 }
-.pair {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  margin-top: 9vw;
+.photo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(38px, 4.2vw, 90px) clamp(18px, 2vw, 52px);
+  margin-top: clamp(44px, 5.4vw, 115px);
 }
-.shot {
-  width: var(--width);
-  transform: translate3d(0, var(--dy, 0px), 0);
+@media (min-width: 600px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
-.print {
+@media (min-width: 1200px) {
+  .photo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.shot .print {
+  width: 100%;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   position: relative;
   isolation: isolate;
+  background: var(--olive);
+}
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, center);
+  transform-origin: var(--focus, center);
+}
+/* A paper mount keeps the full width of the group photograph in view. */
+.shot.matted .print {
+  background: var(--cream);
+}
+.shot.matted img {
+  object-fit: contain;
+  padding-inline: 5%;
 }
 /* Keep faces and the original files untouched. Tint the edges on selected frames. */
 .shot-1 .print::after,
@@ -348,9 +374,6 @@ details[open] .details-body {
   opacity: 0.16;
   pointer-events: none;
 }
-.frames figcaption {
-  color: var(--cream);
-}
 .frames h2 em,
 .journey h2 em {
   color: var(--sage);
@@ -359,21 +382,18 @@ details[open] .details-body {
   color: var(--sage);
 }
 
-.shot img {
-  width: 100%;
-  height: auto;
-  transform: scale(var(--zoom, 1));
-}
-figcaption {
+.shot figcaption {
+  color: var(--cream);
   font-size: clamp(0.67rem, 0.79vw, 1.1rem);
   letter-spacing: 0.049em;
   margin-top: 1.2em;
-  gap: 1.3em;
+  gap: 1em;
 }
-figcaption span {
+.shot-number {
+  flex: none;
   font-variant-numeric: tabular-nums;
 }
-figcaption span::after {
+.shot-number::after {
   display: inline-block;
   content: '';
   width: 1.65em;
@@ -381,29 +401,6 @@ figcaption span::after {
   vertical-align: middle;
   background: currentColor;
   margin-left: 1em;
-}
-.shot-1 {
-  margin-left: calc(-1 * var(--gutter));
-  width: 69%;
-}
-.shot-1 figcaption {
-  margin-left: var(--gutter);
-}
-.shot-2 {
-  margin-top: 18vw;
-}
-.middle {
-  padding-left: 5vw;
-  align-items: flex-start;
-  margin-top: 3vw;
-}
-.shot-3 {
-  margin-top: 6vw;
-}
-.middle .aside {
-  width: 53%;
-  display: flex;
-  flex-direction: column;
 }
 blockquote {
   font-family: var(--serif);
@@ -419,34 +416,12 @@ blockquote em,
 .date.undated {
   font-variation-settings: 'opsz' 22;
 }
-.middle blockquote {
-  margin: 4vw 0 7vw;
-  font-size: clamp(2.5rem, 4.6vw, 10rem);
-  max-width: 11em;
-}
-.shot-4 {
-  width: 55%;
-  margin: 0 7vw 0 auto;
-}
-.dusk {
-  margin-top: -9vw;
-}
-.shot-5 {
-  margin-top: 2vw;
-}
-.shot-6 {
-  width: 68%;
-  margin: 18vw calc(-1 * var(--gutter)) 0 0;
-}
-.last {
-  margin-top: 11vw;
-  padding-right: 4vw;
-}
-.shot-8 {
-  margin-top: 11vw;
-}
-.shot-7 {
-  width: 56%;
+.photo-grid blockquote {
+  grid-column: 1 / -1;
+  margin: clamp(12px, 2vw, 42px) auto;
+  max-width: 13em;
+  text-align: center;
+  font-size: clamp(2.25rem, 5vw, 9rem);
 }
 @media (max-width: 900px) {
   .details-body {
@@ -526,51 +501,13 @@ blockquote em,
   .details-body {
     gap: 18px;
   }
-  .pair {
-    display: block;
-    padding: 0;
-    margin: 15vw 0 0;
+  .photo-grid blockquote {
+    font-size: clamp(2rem, 9vw, 2.75rem);
   }
-  .shot {
-    margin: 0 0 15vw;
-    width: 100%;
-  }
-  .shot-1 {
-    width: calc(100% + var(--gutter));
-    margin-left: calc(-1 * var(--gutter));
-  }
-
-  .shot-2 {
-    width: 61%;
-    margin-left: auto;
-  }
-  .shot-3 {
-    width: 79%;
-  }
-  .middle .aside {
-    width: auto;
-  }
-  .middle blockquote {
-    font-size: 10vw;
-    margin: 0 0 15vw 5vw;
-  }
-  .shot-4 {
-    margin-left: auto;
-    width: 70%;
-  }
-  .shot-5 {
-    width: 64%;
-  }
-  .shot-6 {
-    width: calc(100% + var(--gutter));
-    margin-right: calc(-1 * var(--gutter));
-  }
-  .shot-8 {
-    width: 76%;
-    margin: 0 auto;
-  }
-  figcaption {
-    font-size: clamp(0.61rem, 2.48vw, 0.74rem);
+}
+@media (max-width: 599px) {
+  .shot figcaption {
+    font-size: clamp(0.67rem, 2.95vw, 0.75rem);
     gap: 0.8em;
   }
 }

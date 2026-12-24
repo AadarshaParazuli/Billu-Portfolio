@@ -88,7 +88,7 @@ for (const frame of all('.print')) {
   follow(frame, (x, y, over) => {
     frame.style.setProperty('--ix', (-x * 1.28).toFixed(2) + '%')
     frame.style.setProperty('--iy', (-y * 1.28).toFixed(2) + '%')
-    frame.classList.toggle('explore', over)
+    frame.classList.toggle('photo-hover', over)
   })
 }
 const ornaments = all('.sculpture,.echo,.sky,.atmosphere')

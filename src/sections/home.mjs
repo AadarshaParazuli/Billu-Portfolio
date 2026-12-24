@@ -1,5 +1,5 @@
 import { contactProps } from '../contact/views.mjs'
-import { mark, icon, esc, slash, currents } from '../components.mjs'
+import { framedMark, introMark, icon, esc, slash, currents } from '../components.mjs'
 import { person } from '../content/profile.mjs'
 export const routes = [
   ['home', 'Home'],
@@ -37,11 +37,9 @@ const nav = (menu = false) =>
     .join('')
 export const header = `
 <a class="skip" href="#about">Skip introduction</a>
-<div class="intro" aria-hidden="true">
-  <div class="intro-brand">${mark}</div>
-</div>
+<div class="intro" aria-hidden="true">${introMark}</div>
 <header class="bar">
-  <a href="#home" class="logo" aria-label="Billu, home">${mark}</a>
+  <a href="#home" class="logo" aria-label="Billu, home">${framedMark}</a>
   <nav aria-label="Main" class="links">${nav()}</nav>
   <button class="menu" type="button" aria-expanded="false" aria-controls="directory"><span>Menu</span><i></i></button>
   <nav id="directory" aria-label="All sections" hidden>${nav(true)}</nav>

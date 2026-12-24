@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { esc, pad, icon, index, mark, slash } from '../components.mjs'
+import { esc, pad, icon, index, mark, faviconLink, slash } from '../components.mjs'
 import { site } from '../blog/articles.mjs'
 import { person } from '../content/profile.mjs'
 import { contactAssets, contactProps, contactDialog } from '../contact/views.mjs'
@@ -144,7 +144,7 @@ export function shelfPage({ books, done, current, queue, percent } = library) {
 <meta property="og:type" content="website"><meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${esc(image(current[0] || books[0] || {}, site) || site + 'assets/favicon.svg')}">
-<link rel="icon" href="../assets/favicon.svg"><link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+${faviconLink('../')}<link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../bookshelf.css">
 ${contactAssets('../')}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>

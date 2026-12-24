@@ -398,9 +398,6 @@ footer.journal-bar {
   .journal-bar nav {
     gap: 14px;
   }
-  .journal-bar .bill {
-    width: clamp(68px, 18vw, 98px);
-  }
   .journal-link,
   .journal-action {
     font-size: clamp(0.62rem, 2.8vw, 0.8rem);

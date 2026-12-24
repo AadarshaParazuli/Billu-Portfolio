@@ -219,8 +219,6 @@ function mountStory() {
     const height = innerHeight
     const measurements = [...visible].map((element) => [element, element.getBoundingClientRect()])
     for (const [element, rect] of measurements) {
-      // A shot is translated, so measure its untransformed position by subtracting the last shift.
-
       const view = clamp((height - rect.top) / (height + rect.height))
       if (element === timeline) {
         updateJourney(height, rect)
@@ -238,17 +236,11 @@ function mountStory() {
         revealPhrase(height, rect)
       } else if (element.hasAttribute('data-turn')) {
         element.style.setProperty('--angle', ((view - 0.5) * 48).toFixed(2) + 'deg')
-      } else {
-        const naturalTop = rect.top - (element._shift || 0)
-        const distance = clamp((height - naturalTop) / (height + rect.height)) - 0.5
-        const offset = Math.round(
-          distance *
-            Math.min(1200, height) *
-            Number(element.dataset.shift) *
-            (mobile.matches ? 0.5 : 2),
-        )
-        element._shift = offset
-        element.style.setProperty('--dy', offset + 'px')
+      } else if (element.hasAttribute('data-shift')) {
+        // Each gallery image moves within the overscan of its zoom. The frame stays put.
+        const distance = view - 0.5
+        const drift = distance * clamp(Number(element.dataset.shift), -0.08, 0.08)
+        element.style.setProperty('--dy', (drift * (mobile.matches ? 6 : 12)).toFixed(3) + '%')
         element.style.setProperty('--zoom', String(1.002 + Math.abs(distance) * 0.027))
       }
     }
@@ -270,7 +262,6 @@ function mountStory() {
     for (const animation of animated) animation.cancel()
     root.classList.toggle('moving', !reduced.matches)
     for (const el of watched) {
-      el._shift = 0
       for (const name of ['--dy', '--angle', '--zoom']) el.style.removeProperty(name)
     }
     phrase.style.removeProperty('--quote-position')

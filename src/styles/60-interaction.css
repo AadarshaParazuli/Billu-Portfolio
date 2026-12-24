@@ -165,19 +165,92 @@
   animation: breathe 12s ease-in-out infinite;
 }
 .print img {
-  transform: translate3d(var(--ix, 0%), var(--iy, 0%), 0) scale(var(--zoom, 1));
+  /* All movement stays inside the fixed 4:5 window, including scroll parallax. */
+  transform:
+    translate3d(
+      calc(var(--ix, 0%) * var(--pan-x, 1)),
+      calc((var(--iy, 0%) + var(--dy, 0%)) * var(--pan-y, 1)),
+      0
+    )
+    scale(var(--zoom, 1));
   transition: transform 0.82s var(--ease);
 }
-.print.explore img {
-  transform: translate3d(var(--ix, 0%), var(--iy, 0%), 0) scale(1.043);
+.print.photo-hover img {
+  --zoom: 1.043;
   transition-duration: 0.62s;
 }
-.shot figcaption span::after {
-  transition: transform 0.55s var(--ease);
-  transform-origin: left;
+.shot-title [aria-hidden] {
+  display: none;
 }
-.shot:has(.explore) figcaption span::after {
-  transform: scaleX(1.34);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* A single reflection passes over the print. Keep the existing tint underneath. */
+  .print::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 19%, #f2f1e71f 46%, transparent 68%);
+    transform: translateX(-100%);
+    opacity: 0;
+    transition: opacity 0.18s, transform 0s 0.18s;
+  }
+  .print.photo-hover::before {
+    opacity: 1;
+    transform: translateX(100%);
+    transition: opacity 0.16s, transform 0.94s cubic-bezier(0.22, 0.45, 0.32, 1);
+  }
+  /* Four crop marks move slightly against the photograph's parallax. */
+  .viewfinder {
+    --corner: linear-gradient(#000 0 0);
+    position: absolute;
+    inset: 4.5%;
+    z-index: 2;
+    pointer-events: none;
+    border: 2px solid var(--lime);
+    mask:
+      var(--corner) top left, var(--corner) top right,
+      var(--corner) bottom left, var(--corner) bottom right;
+    mask-size: 6% 4.8%;
+    mask-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.11);
+    transition: transform 0.48s var(--ease), opacity 0.24s;
+  }
+  .matted .viewfinder {
+    border-color: var(--forest);
+  }
+  .photo-hover .viewfinder {
+    opacity: 1;
+    transform: translate3d(calc(-1 * var(--ix)), calc(-1 * var(--iy)), 0);
+    transition-duration: 0.65s, 0.34s;
+  }
+  /* Slide the caption by its own height so wrapped lines roll together. */
+  .shot figcaption {
+    overflow: clip;
+  }
+  .shot-title {
+    position: relative;
+    transition: transform 0.48s var(--ease);
+  }
+  .shot-title [aria-hidden] {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    color: var(--lime);
+    user-select: none;
+  }
+  .shot-number::after {
+    transition: transform 0.55s var(--ease);
+    transform-origin: left;
+  }
+  .photo-hover + figcaption .shot-number::after {
+    transform: scaleX(1.34);
+  }
+  .photo-hover + figcaption .shot-title {
+    transform: translateY(-100%);
+    transition-delay: 0.045s;
+  }
 }
 /* The panel grid reserves the maximum natural height of every category. */
 .details.interactive {

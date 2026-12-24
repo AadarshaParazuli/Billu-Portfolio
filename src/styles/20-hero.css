@@ -120,7 +120,7 @@ h1::after {
   );
 }
 .opening h1::after {
-  animation: stroke 0.7s 1.76s var(--ease) both;
+  animation: stroke 0.7s calc(var(--handoff) + 0.57s) var(--ease) both;
   transform-origin: left;
 }
 @keyframes stroke {
@@ -294,18 +294,18 @@ h1::after {
   color: var(--ink);
 }
 .opening h1 b {
-  animation: arrive 0.94s 1.27s var(--ease) both;
+  animation: arrive 0.94s calc(var(--handoff) + 0.08s) var(--ease) both;
 }
 .opening h1 span + span b {
-  animation-delay: 1.36s;
+  animation-delay: calc(var(--handoff) + 0.17s);
 }
 .opening .portrait {
-  animation: grow 1.2s 1.21s var(--ease) both;
+  animation: grow 1.2s calc(var(--handoff) + 0.02s) var(--ease) both;
   transform-origin: bottom;
 }
 .opening .hero-copy :is(.occupation, .location, .kicker),
 .opening .hero-foot {
-  animation: rise 0.82s 1.52s var(--ease) both;
+  animation: rise 0.82s calc(var(--handoff) + 0.33s) var(--ease) both;
 }
 @media (min-aspect-ratio: 21/10) {
   .portrait {
