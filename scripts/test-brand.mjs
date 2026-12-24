@@ -22,6 +22,8 @@ const pages = [
 ]
 for (const path of pages) {
   const page = read(path)
+  assert.match(page, /href="(?:\.\.?\/)+(?:site|bookshelf|journal|arcade)\.css\?v=[a-f0-9]{12}"/, path)
+  if (path === 'index.html') assert.match(page, /src="\.\/site\.js\?v=[a-f0-9]{12}"/)
   const href = page.match(/<link rel="icon"[^>]*href="([^"?]+)/)?.[1]
   assert(href && join(dirname(path), href) === join('assets', 'favicon.svg'), path)
   assert.doesNotMatch(page, /brand-symbol|brand-word|mark-accent/)

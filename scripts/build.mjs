@@ -4,8 +4,10 @@ import { buildBlog } from './blog.mjs'
 import { site, cover } from '../src/blog/articles.mjs'
 import { highlights, discovery, feedPanel } from '../src/blog/views.mjs'
 import { buildArcade } from './arcade.mjs'
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs'
 import { person, socials } from '../src/content/profile.mjs'
+import { games } from '../src/content/games.mjs'
 import { esc } from '../src/components.mjs'
 import { favicon, faviconLink } from '../src/brand.mjs'
 import { heroSrc, header, home } from '../src/sections/home.mjs'
@@ -105,4 +107,23 @@ ${contactDialog()}
 </html>`,
 )
 buildArcade()
+
+// Scope cache keys to the generated portfolio bundles, leaving game files untouched.
+const bundles = ['site.css', 'site.js', 'journal.css', 'bookshelf.css', 'arcade.css']
+const versions = new Map(bundles.map((name) => {
+  const hash = createHash('sha256').update(readFileSync('dist/' + name)).digest('hex')
+  return [name, hash.slice(0, 12)]
+}))
+const pages = [
+  'index.html', 'bookshelf/index.html', 'blog/index.html', 'rss/index.html', 'games/index.html',
+  ...posts.map((post) => 'blog/' + post.slug + '/index.html'),
+  ...games.filter((game) => game.published).map((game) => 'games/' + game.id + '/play.html'),
+]
+for (const page of pages) {
+  const path = 'dist/' + page
+  const html = readFileSync(path, 'utf8')
+  const versioned = html.replace(/(?:href|src)="(?:\.\.?\/)+([\w.-]+)(?=")/g,
+    (attr, name) => versions.has(name) ? attr + '?v=' + versions.get(name) : attr)
+  writeFileSync(path, versioned)
+}
 console.log('Built personal site and arcade')
