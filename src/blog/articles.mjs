@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import MarkdownIt from 'markdown-it'
 import { parse } from 'yaml'
+import { calculator } from './calculator.mjs'
 
 // Production links must be stable even in a Vercel preview or a local build.
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -21,9 +22,15 @@ export const categories = [
   'Geopolitics',
   'Personal experiences',
 ]
-const allTopics = [...categories, 'Financial literacy']
+const allTopics = [...categories, 'Financial literacy', 'Trading & Risk Management']
 export const cover = 'assets/img/hero_01_professional-1254.webp'
 const markdown = new MarkdownIt({ html: false })
+markdown.renderer.rules.table_open = () =>
+  '<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>\n'
+markdown.renderer.rules.table_close = () => '</table></div>\n'
+const renderFence = markdown.renderer.rules.fence
+markdown.renderer.rules.fence = (tokens, i, ...rest) =>
+  tokens[i].info.trim() === 'position-size' ? calculator : renderFence(tokens, i, ...rest)
 const formatter = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
 
 function article(file) {
@@ -51,6 +58,11 @@ function article(file) {
     ),
   ]
   const category = topics.join(' / ')
+  const tags = data.tags ?? []
+  if (!Array.isArray(tags) || tags.some(tag => typeof tag !== 'string' || !tag.trim()))
+    throw Error('Tags must be a list of nonempty names')
+  const filters = [...new Set([...topics, ...allTopics.filter(topic =>
+    tags.some(tag => tag.toLowerCase() === topic.toLowerCase()))])]
   if (
     !/^\d{4}-\d\d-\d\d$/.test(date) ||
     !Number.isFinite(Date.parse(date)) ||
@@ -64,6 +76,9 @@ function article(file) {
     throw Error('Missing or invalid article image ' + image)
   if (typeof alt !== 'string') throw Error('Image alt text must be a string')
   const tokens = markdown.parse(parts[2], {})
+  const widgets = tokens.filter(t => t.type === 'fence' && t.info.trim() === 'position-size')
+  if (widgets.length > 1 || widgets[0]?.content.trim())
+    throw Error('Use a single empty position-size code block')
   if (tokens.some((t) => t.tag === 'h1'))
     throw Error('The title is already the H1. Start sections with ##')
   const text = tokens
@@ -82,6 +97,9 @@ function article(file) {
     date,
     category,
     topics,
+    filters,
+    tags,
+    hasCalculator: widgets.length === 1,
     image,
     alt,
     html,

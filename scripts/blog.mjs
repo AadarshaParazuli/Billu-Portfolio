@@ -33,6 +33,10 @@ export function buildBlog() {
   writeFileSync('dist/journal.css', css)
   cpSync('src/blog/feed.js', 'dist/feed.js')
   cpSync('src/blog/client.js', 'dist/journal.js')
+  if (posts.some(post => post.hasCalculator)) {
+    for (const ext of ['js', 'css'])
+      cpSync('src/blog/position-size.' + ext, 'dist/position-size.' + ext)
+  }
   writeFileSync('dist/blog/index.html', listing(posts))
   for (const post of posts) {
     const folder = 'dist/blog/' + post.slug

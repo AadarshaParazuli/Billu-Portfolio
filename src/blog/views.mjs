@@ -65,7 +65,7 @@ function previews(posts, base, location) {
     .map(
       (
         p,
-      ) => `<article class="entry" ${location === 'home' ? 'data-in' : ''} data-category="${esc(p.category)}" ${location === 'list' ? `data-text="${esc(p.text)}"` : ''}>
+      ) => `<article class="entry" ${location === 'home' ? 'data-in' : ''} data-category="${esc(p.filters.join(' / '))}" ${location === 'list' ? `data-text="${esc([p.text, ...p.tags].join(' '))}"` : ''}>
     <a data-page href="${base}blog/${p.slug}/index.html">
     <div class="entry-media"><img src="${base}${esc(p.image)}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></div>
     ${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
@@ -121,11 +121,13 @@ function documentPage(body, schema, { post, preview = false } = {}) {
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${esc(image)}">
-${post ? `<meta property="article:published_time" content="${post.date}"><meta property="article:section" content="${esc(post.topics[0])}">${post.topics.map((t) => `<meta property="article:tag" content="${esc(t)}">`).join('')}` : ''}
+${post ? `<meta property="article:published_time" content="${post.date}"><meta property="article:section" content="${esc(post.topics[0])}">${(post.tags.length ? post.tags : post.topics).map((t) => `<meta property="article:tag" content="${esc(t)}">`).join('')}` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${esc(image)}">
+${post?.alt ? `<meta property="og:image:alt" content="${esc(post.alt)}"><meta name="twitter:image:alt" content="${esc(post.alt)}">` : ''}
+${post?.hasCalculator ? `<link rel="stylesheet" href="${base}position-size.css"><script type="module" src="${base}position-size.js"></script>` : ''}
 ${discovery(base)}
 ${faviconLink(base)}
 <link rel="stylesheet" href="${base}journal.css">${preview ? '<link rel="stylesheet" href="./preview.css">' : ''}
@@ -153,6 +155,7 @@ const info = (p) => ({
   author,
   datePublished: p.date,
   articleSection: p.topics,
+  keywords: p.tags.length ? p.tags : undefined,
   wordCount: p.words,
   timeRequired: 'PT' + p.minutes + 'M',
   isAccessibleForFree: true,
@@ -161,7 +164,7 @@ const info = (p) => ({
 })
 
 export function listing(posts) {
-  const choices = [...new Set([...categories, ...posts.flatMap((p) => p.topics)])]
+  const choices = [...new Set([...categories, ...posts.flatMap((p) => p.filters)])]
   return documentPage(
     `<div class="archive-head"><p class="eyebrow">${slash} Writing by ${esc(person.name)}</p>
     <h1>${label}</h1></div>
@@ -181,7 +184,7 @@ export function listing(posts) {
 }
 
 export function articlePage(p, posts) {
-  const relevance = (other) => other.topics.filter((t) => p.topics.includes(t)).length
+  const relevance = (other) => other.filters.filter((t) => p.filters.includes(t)).length
   const related = posts
     .filter((other) => other.slug !== p.slug)
     .sort((a, b) => relevance(b) - relevance(a))

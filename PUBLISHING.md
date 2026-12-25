@@ -33,7 +33,18 @@ published: false
 
 ## Categories
 
-Choose from Financial markets, Investing, Entrepreneurship, Technology, Cryptocurrency, Economics, Geopolitics, Personal experiences and Financial literacy. For an article covering two subjects, use `category: "Technology / Financial markets"`. The archive filters, related articles, metadata and RSS feed will use both subjects.
+Choose from Financial markets, Investing, Entrepreneurship, Technology, Cryptocurrency, Economics, Geopolitics, Personal experiences, Financial literacy and Trading & Risk Management. For an article covering two subjects, use `category: "Technology / Financial markets"`. The archive filters, related articles, metadata and RSS feed will use both subjects.
+
+Optional front matter such as `tags: [Trading, Position Sizing, Risk Management, Financial Markets]` adds searchable terms and sharing metadata. Tags matching a category also help readers filter and discover related posts.
+
+## Include the position size calculator
+
+Put this empty fenced block on its own lines where the calculator should appear. Use it once per article.
+
+```position-size
+```
+
+Only articles with that block load the calculator. The fields are processed locally in the reader’s browser. Markdown tables scroll horizontally inside the article when necessary.
 
 ## Edit, remove or share
 

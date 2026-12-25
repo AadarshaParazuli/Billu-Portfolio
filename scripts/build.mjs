@@ -113,6 +113,7 @@ buildArcade()
 
 // Scope cache keys to the generated portfolio bundles, leaving game files untouched.
 const bundles = [
+  ...(posts.some(post => post.hasCalculator) ? ['position-size.css', 'position-size.js'] : []),
   'site.css', 'site.js', 'journal.css', 'bookshelf.css', 'arcade.css',
   'contact.css', 'rss/preview.css', 'arcade.js',
 ]

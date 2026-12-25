@@ -25,6 +25,8 @@ try {
     'src/blog/client.js',
     'src/blog/feed.js',
     'src/blog/preview.css',
+    'src/blog/position-size.js',
+    'src/blog/position-size.css',
     'assets/img/hero_01_professional-1254.webp',
   ])
     cpSync(path, join(dir, path), { recursive: true })
@@ -115,6 +117,17 @@ ${'unit '.repeat(222)}
     ),
   )
   assert(read('blog/case-2/index.html').includes('aria-controls="feed-panel"'))
+  const withTools = sample(4).replace('category: Financial markets', 'category: Trading & Risk Management\ntags: [Position Sizing, Financial Markets]')
+  write('case-4', withTools + '\n## 5. Test\n\n| Price | Size |\n|---|---|\n| $50 | 100 |\n\n```position-size\n```\n\n## 6. Test\n')
+  const [sizing] = buildBlog()
+  const result = read('blog/case-4/index.html')
+  assert.deepEqual(sizing.filters, ['Trading & Risk Management', 'Financial markets'])
+  assert.match(result, /<td>\$50<\/td>[\s\S]+data-position-size[\s\S]+<h2>6\. Test/)
+  assert(result.includes('position-size.js') && existsSync('dist/position-size.css'))
+  assert(!read('blog/case-1/index.html').includes('position-size.js'))
+  assert(read('feed.xml').includes('Trading &amp; Risk Management'))
+  assert(read('blog/index.html').includes('Position Sizing'))
+  assert(result.includes('property="article:tag" content="Position Sizing"'))
   write('case-4', sample(4, false))
   buildBlog()
   assert(!existsSync('dist/blog/case-4/index.html'))

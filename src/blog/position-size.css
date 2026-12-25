@@ -1,0 +1,109 @@
+.sizing {
+  --pad: clamp(1rem, 4vw, 2rem);
+  padding: var(--pad);
+  background: var(--forest);
+  color: var(--paper);
+  font: var(--regular) var(--body) / 1.55 var(--sans);
+  border-radius: 5px;
+  margin-block: var(--block-gap);
+  font-variant-numeric: tabular-nums;
+}
+.prose .sizing h3 {
+  margin: 0 0 0.35em;
+  font-size: var(--feature-title);
+}
+.sizing-fields, .sizing dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--item-gap);
+  margin: var(--s24) 0;
+}
+.sizing label {
+  display: grid;
+  align-content: space-between;
+  gap: var(--s8);
+  font-size: var(--control);
+  font-weight: 640;
+  letter-spacing: 0;
+}
+.sizing input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--target);
+  padding: 0.65em 0.75em;
+  font: 600 var(--field) / 1.4 var(--sans);
+  background: var(--olive);
+  color: var(--paper);
+  border: 1px solid var(--sage);
+  border-radius: 4px;
+}
+.sizing input:focus {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  background: var(--forest);
+}
+.sizing [aria-invalid] {
+  border-style: dashed;
+  border-color: var(--lime);
+}
+.sizing dl > div {
+  padding-top: var(--s16);
+  border-top: 1px solid var(--line);
+}
+.sizing dl > div:first-child {
+  grid-column: 1 / -1;
+}
+.sizing dt {
+  color: var(--cream);
+  font-size: var(--control);
+}
+.sizing dd {
+  margin: var(--s4) 0 0;
+  font: 690 var(--subheading) / 1.2 var(--sans);
+  letter-spacing: var(--heading-tracking);
+}
+.sizing dl > div:first-child dd {
+  font: var(--display-weight) var(--heading) / 1.17 var(--display);
+  color: var(--lime);
+  letter-spacing: 0;
+}
+.sizing [data-warning], .sizing [data-error]:not(:empty) {
+  padding-left: 1em;
+  border-left: 3px solid var(--lime);
+  margin-bottom: var(--s16);
+  font-weight: 660;
+}
+.sizing-note, .sizing-disclaimer {
+  color: var(--cream);
+  font-size: var(--control);
+}
+.sizing .journal-link {
+  color: var(--lime);
+  margin-block: var(--s8);
+}
+.sizing-disclaimer {
+  padding-top: var(--s16);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 32em) {
+  .sizing-fields, .sizing dl {
+    grid-template-columns: 1fr;
+    gap: var(--s12);
+  }
+  .sizing dl > div:not(:first-child) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s4);
+    padding-top: var(--s8);
+  }
+  .sizing dl > div:not(:first-child) dd {
+    font-size: var(--body);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sizing input {
+    transition: background var(--quick), border-color var(--quick);
+  }
+}
