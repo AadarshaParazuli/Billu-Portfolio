@@ -44,7 +44,7 @@
     expand = one('.expand'),
     loading = one('.load'),
     failure = one('.problem')
-  if (matchMedia('(max-width:760px),(max-height:600px)').matches) help.open = false
+  if (matchMedia('(--bp-collection),(max-height:600px)').matches) help.open = false
   let game, timer
   function unload() {
     clearTimeout(timer)

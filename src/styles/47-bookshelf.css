@@ -18,10 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3vw;
-}
-.shelf-intro :is(h1, h2) {
-  font-size: min(9.6vw, 16rem);
+  gap: min(3vw, 2.75rem);
 }
 .shelf-intro p {
   max-width: 29em;
@@ -35,7 +32,7 @@
 .shelf-pair {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
-  gap: 5vw;
+  gap: min(4vw, 3.5rem);
 }
 .shelf-pair > div:only-child {
   grid-column: 1/-1;
@@ -43,11 +40,11 @@
 .shelf-pair,
 .reading-next,
 .bookshelf .explore {
-  margin-top: clamp(42px, 5vw, 96px);
+  margin-top: var(--block-gap);
 }
 .bookshelf .kicker {
   border-top: 1px solid var(--line);
-  padding: 22px 0 32px;
+  padding: var(--s24) 0 var(--s32);
 }
 .bookshelf .explore {
   background: var(--paper);
@@ -59,7 +56,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(32px, 4vw, 80px) 2.7vw;
+  gap: var(--block-gap) var(--grid-gap);
 }
 .book-grid li {
   container-type: inline-size;
@@ -94,7 +91,7 @@
     box-shadow 0.58s var(--ease);
 }
 .jacket-missing {
-  font: italic 500 1.05rem var(--serif);
+  font: italic 500 var(--body) var(--serif);
 }
 .bookshelf .jacket {
   background: var(--olive);
@@ -103,7 +100,7 @@
 .book-copy {
   display: block;
   position: relative;
-  padding-top: 1.2rem;
+  padding-top: var(--s16);
 }
 .book-label,
 .read-meter,
@@ -111,7 +108,7 @@
   display: flex;
   align-items: center;
   gap: 0.8em;
-  font: 760 var(--small) / 1.35 var(--sans);
+  font: var(--bold) var(--small) / 1.35 var(--sans);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -138,25 +135,25 @@
 .book-copy strong {
   display: block;
   margin: 0.52em 0 0.28em;
-  font-size: clamp(1.12rem, 1.65vw, 2.3rem);
+  font-size: var(--card-title);
   line-height: 1.14;
 }
 .byline {
   display: block;
   line-height: 1.4;
-  font-size: clamp(0.88rem, 1.1vw, 1.35rem);
+  font-size: var(--control);
   color: var(--moss);
 }
 .book-extra {
   position: absolute;
   right: 0;
   top: 1.08rem;
-  font-size: 1rem;
-  transition: rotate 0.45s var(--ease);
+  font-size: var(--body);
+  transition: rotate var(--glide) var(--ease);
 }
 .shelf-pair .book-grid {
   grid-template-columns: 1fr;
-  gap: 26px;
+  gap: var(--s24);
 }
 .shelf-pair .volume {
   display: grid;
@@ -174,7 +171,7 @@
   padding: 0;
 }
 .shelf-pair strong {
-  font: italic 600 clamp(1.8rem, 3.5vw, 5rem) / 1.07 var(--serif);
+  font: italic 600 var(--feature-title) / 1.13 var(--serif);
   letter-spacing: -0.045em;
   margin: 0.36em 0;
 }
@@ -183,8 +180,8 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  width: 44px;
-  height: 44px;
+  width: var(--target);
+  height: var(--target);
   border-radius: 100%;
   margin-top: 1.6em;
 }
@@ -192,7 +189,7 @@
   color: var(--lime);
 }
 .reading-done strong {
-  font-size: clamp(1.5rem, 2.4vw, 3.6rem);
+  font-size: var(--subheading);
 }
 @media (hover: hover) {
   .volume:hover .jacket img {
@@ -214,8 +211,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7em;
-  min-height: 44px;
-  font: 750 var(--small) / 1.35 var(--sans);
+  min-height: var(--target);
+  font: var(--bold) var(--control) / 1.35 var(--sans);
   letter-spacing: 0.055em;
   text-transform: uppercase;
 }
@@ -238,26 +235,26 @@
 .library > header,
 .library > footer {
   margin-inline: var(--gutter);
-  padding-block: clamp(14px, 1.65vw, 36px);
+  padding-block: var(--item-gap);
   flex-wrap: wrap;
 }
 .library > header {
   border-bottom: 1px solid var(--line);
 }
 .library-head {
-  padding: clamp(34px, 3.6vw, 84px) var(--gutter) clamp(26px, 2.5vw, 56px);
+  padding: var(--block-gap) var(--gutter) var(--item-gap);
 }
 .library-head p {
-  margin-top: 1.2em;
+  margin-top: var(--item-gap);
   max-width: none;
 }
 .book-lines {
-  width: 23%;
+  width: min(22%, 15rem);
   margin-right: 3%;
   transform: rotate(-9deg);
 }
 .read-meter {
-  margin: clamp(30px, 3vw, 66px) 0 12px;
+  margin: var(--item-gap) 0 12px;
   color: var(--cream);
 }
 .read-meter span + span {
@@ -280,15 +277,15 @@
   }
 }
 #collection {
-  padding: clamp(25px, 3vw, 58px) var(--gutter) var(--space);
+  padding: var(--item-gap) var(--gutter) var(--space);
   background: var(--paper);
   color: var(--forest);
   min-height: 60vh;
 }
 .book-tools {
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: clamp(26px, 3vw, 60px);
+  gap: var(--s16);
+  margin-bottom: var(--item-gap);
 }
 .book-tools [role='group'] {
   display: flex;
@@ -296,7 +293,7 @@
   flex-wrap: wrap;
 }
 .book-tools button {
-  font: 730 clamp(0.87rem, 1.1vw, 1.45rem) var(--sans);
+  font: 730 var(--control) var(--sans);
   letter-spacing: -0.02em;
   min-height: 46px;
   color: var(--moss);
@@ -336,7 +333,8 @@
   flex: none;
 }
 .book-tools input {
-  font: 530 1rem var(--sans);
+  min-height: var(--target);
+  font: 530 var(--field) var(--sans);
   color: inherit;
   width: 100%;
   min-width: 0;
@@ -357,7 +355,7 @@ html:has(#book-dialog[open]) {
 }
 #book-dialog {
   position: fixed;
-  width: min(850px, 92vw);
+  width: min(760px, 92vw);
   max-height: 90dvh;
   background: var(--paper);
   color: var(--forest);
@@ -401,7 +399,7 @@ html:has(#book-dialog[open]) {
   top: 15px;
   z-index: 1;
   background: var(--paper);
-  width: 44px;
+  width: var(--target);
 }
 .book-close svg {
   rotate: 45deg;
@@ -412,7 +410,7 @@ html:has(#book-dialog[open]) {
   align-items: center;
 }
 .book-art .jacket {
-  height: clamp(310px, 52vw, 490px);
+  height: clamp(310px, 48vw, 440px);
   aspect-ratio: auto;
 }
 .book-art img {
@@ -432,41 +430,34 @@ html:has(#book-dialog[open]) {
   }
 }
 .book-info {
-  padding: 78px 10% 46px;
+  padding: var(--s80) 10% var(--s48);
   align-self: center;
   overflow-wrap: anywhere;
 }
 #book-name {
-  font: italic 600 clamp(2.1rem, 4.2vw, 3.65rem) / 1.07 var(--serif);
+  font: italic 600 var(--dialog-title) / 1.11 var(--serif);
   letter-spacing: -0.045em;
   text-transform: none;
   margin: 0.5em 0 0.32em;
 }
 .book-info .byline {
-  font-size: 1.1rem;
+  font-size: var(--lead);
 }
 .book-info p {
-  font-size: 1rem;
+  font-size: var(--body);
   margin-top: 1.3em;
   white-space: pre-wrap;
 }
 .book-info b {
   margin-bottom: 6px;
 }
-@media (min-width: 901px) and (max-width: 1120px) {
-  .bar .links,
-  .bar.fixed .links {
-    gap: 1.55vw;
-    font-size: clamp(0.72rem, 1.27vw, 0.82rem);
-  }
-}
-@media (max-width: 1000px) {
+@media (--bp-laptop) {
   .library .book-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .shelf-pair {
     grid-template-columns: 1.2fr 1fr;
-    gap: 3vw;
+    gap: min(3vw, 2.75rem);
   }
   .shelf-pair .book-extra {
     margin-top: 0.8em;
@@ -475,12 +466,9 @@ html:has(#book-dialog[open]) {
     width: 100%;
   }
 }
-@media (max-width: 760px) {
+@media (--bp-collection) {
   .bookshelf .shelf-intro {
     display: block;
-  }
-  .shelf-intro :is(h1, h2) {
-    font-size: 14.3vw;
   }
   .bookshelf .shelf-intro p {
     margin-top: 20px;
@@ -499,19 +487,15 @@ html:has(#book-dialog[open]) {
   .reading-done .volume {
     grid-template-columns: 30% 1fr;
   }
-  .reading-now strong {
-    font-size: clamp(1.6rem, 6vw, 2.6rem);
-  }
   .reading-done .book-extra {
     display: none;
   }
   .library .book-grid,
   .reading-next .book-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 5vw;
+    column-gap: var(--grid-gap);
   }
   .book-label {
-    font-size: 0.65rem;
     gap: 0.48em;
     letter-spacing: 0.035em;
   }
@@ -520,11 +504,11 @@ html:has(#book-dialog[open]) {
     margin-left: 0.48em;
   }
   .book-copy {
-    padding-top: 14px;
+    padding-top: var(--s12);
   }
   .book-extra {
     top: 12px;
-    font-size: 0.81rem;
+    font-size: var(--caption);
   }
   .book-tools [role='group'] {
     display: grid;
@@ -551,13 +535,13 @@ html:has(#book-dialog[open]) {
     height: clamp(205px, 37dvh, 355px);
   }
   .book-info {
-    padding: 26px 7% 34px;
+    padding: var(--s24) 7% var(--s32);
   }
   #book-name {
     margin: 0.35em 0;
   }
 }
-@media (max-width: 420px) {
+@media (--bp-narrow) {
   .book-grid .book-label {
     padding-right: 0;
     min-height: 2.8em;
@@ -575,9 +559,6 @@ html:has(#book-dialog[open]) {
   .book-copy strong {
     overflow-wrap: anywhere;
   }
-  .book-tools button {
-    font-size: 0.8rem;
-  }
   .book-tools [role='group'] {
     grid-template-columns: 1.13fr 0.87fr;
   }
@@ -587,13 +568,12 @@ html:has(#book-dialog[open]) {
 @container (max-width: 232px) {
   .book-copy .book-label {
     padding-right: 0;
-    font-size: .65rem;
-    letter-spacing: .025em;
-    gap: .42em;
+    letter-spacing: 0.025em;
+    gap: 0.42em;
   }
   .book-copy .book-label span::after {
-    width: .7em;
-    margin-left: .42em;
+    width: 0.7em;
+    margin-left: 0.42em;
   }
   .book-copy .book-extra {
     display: none;

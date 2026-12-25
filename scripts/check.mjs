@@ -16,6 +16,11 @@ const js = read('site.js')
 new Script(js)
 new Script(read('journal.js'))
 new Script(read('feed.js'))
+for (const file of ['site.css', 'journal.css', 'bookshelf.css', 'arcade.css', 'rss/preview.css',
+  'contact.css', 'arcade.js', 'site.js']) {
+  assert.doesNotMatch(read(file), /\(--bp-/, 'Unresolved media query in ' + file)
+}
+assert.match(html, /rel="preload" href="\.\/assets\/fonts\/mona-sans\.woff2"/)
 assert(html.includes('EXPLORE ALL ARTICLES') && html.includes('href="./blog/index.html"'))
 for (const page of [html, read('blog/index.html')]) {
   assert(page.includes('SUBSCRIBE TO INSIGHTS'))
@@ -79,7 +84,8 @@ function checkContact(page) {
   assert.doesNotMatch(page, /href="(?:mailto:|https?:\/\/mail\.google\.com)/i)
   assert.equal((page.match(/<dialog id="contact-panel"/g) || []).length, 1)
   assert(page.includes('aria-controls="contact-panel"') && page.includes('data-contact'))
-  assert(page.includes('contact.css"') && page.includes('contact.js"'))
+  assert.match(page, /contact\.css\?v=[a-f0-9]{12}"/)
+  assert(page.includes('contact.js"'))
   for (const field of ['name', 'email', 'subject', 'message'])
     assert.match(page, new RegExp('name="' + field + '"[^>]* required'))
   assert(page.includes('name="botcheck"') && page.includes('name="access_key"'))

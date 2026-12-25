@@ -2,6 +2,14 @@
 
 [Website](https://aadarshaparazuli.github.io/Billu-Portfolio/) · [Insights & Thoughts](https://aadarshaparazuli.github.io/Billu-Portfolio/blog/) · [BILLU ARCADE](https://aadarshaparazuli.github.io/Billu-Portfolio/games/)
 
+## Deploy to Vercel
+
+In [New Project](https://vercel.com/new), import the existing GitHub repository `AadarshaParazuli/Billu-Portfolio`. Keep the project root at the repository root and the production branch on `main`. Use the Other preset and keep the repository settings in [vercel.json](vercel.json). The build runs `npm test`, which builds the static pages and checks them before publishing `dist`.
+
+The project reads [Vercel’s production domain](https://vercel.com/docs/environment-variables/system-environment-variables) at build time for canonical URLs, share links, RSS and the sitemap. Keep system environment variables enabled. To choose a specific canonical address, set `SITE_URL` to the full HTTPS base URL and redeploy. GitHub Pages keeps its project path when neither variable is set.
+
+After import, check the homepage, a refreshed article URL, `/feed.xml`, `/bookshelf/` and `/games/`. If the form provider restricts domains, allow the new hostname there.
+
 ## Update What I’m Working On
 
 Edit [src/content/priorities.mjs](src/content/priorities.mjs). Change `title` and `description` directly. Use a unique lowercase, hyphenated `id` for each new entry. Lower `order` values appear first. The visible rows are numbered automatically.
@@ -21,6 +29,18 @@ See the [Markdown publishing guide](PUBLISHING.md). Commits to main build and te
 ## Make changes
 
 Edit the source and run `npm run build` from this folder. Changes under `dist` are generated and may be overwritten. To use only the finished website on another computer, copy the full `dist` folder.
+
+### Adjust typography and spacing
+
+Edit the shared custom properties in [00-base.css](src/styles/00-base.css). The fluid sizes scale between 390px and 1440px at the default browser text size. Each size starts with a mobile value in rem, then adds one `--type-step` per pixel of growth. For example, `calc(2rem + 24 * var(--type-step))` grows from 32px to 56px.
+
+Use `--body` for everyday text, `--reading` for article prose, `--heading` and `--subheading` for section titles, and `--control` for buttons. About Me and Life in Frames have their own display sizes. Adjust `--space` for section padding, `--block-gap` and `--item-gap` for internal spacing, and `--measure` for the maximum content width. Run `npm test` and check the result with `npm run preview`.
+
+The `--s4` through `--s96` spacing values use rem units. Use `--grid-gap` between cards and `--gutter` at page edges.
+
+The homepage hero and its navigation follow the published layout independently. [10-opening.css](src/styles/10-opening.css) sets their local `--cover-edge` and `--cover-gutter` values and navigation breakpoints. [20-hero.css](src/styles/20-hero.css) sets the name, title, portrait and controls. Keep the portrait square so the liquid mask, avatar and wireframe align.
+
+Edit [breakpoints.mjs](src/breakpoints.mjs) to change shared media queries. The build expands a reference such as `(--bp-mobile)` in both CSS and JavaScript before it generates the cache keys. Preview the built files in `dist`. Check the hero on a short laptop, a tall monitor and a rotated phone after any sizing changes.
 
 ### Replace the logo
 

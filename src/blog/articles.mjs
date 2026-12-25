@@ -2,7 +2,15 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import MarkdownIt from 'markdown-it'
 import { parse } from 'yaml'
 
-export const site = 'https://aadarshaparazuli.github.io/Billu-Portfolio/'
+// Production links must be stable even in a Vercel preview or a local build.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const base = new URL(process.env.SITE_URL || (productionHost
+  ? 'https://' + productionHost
+  : 'https://aadarshaparazuli.github.io/Billu-Portfolio/'))
+if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash)
+  throw Error('SITE_URL must be an HTTPS site address without credentials, query or fragment')
+if (!base.pathname.endsWith('/')) base.pathname += '/'
+export const site = base.href
 export const categories = [
   'Financial markets',
   'Investing',

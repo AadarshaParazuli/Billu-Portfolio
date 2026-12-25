@@ -8,14 +8,13 @@
 .email-contact {
   letter-spacing: inherit;
 }
-.journal-links .contact-trigger {
-  font-size: max(0.71rem, var(--small));
-}
 footer.journal-bar:has(.contact-trigger) {
   gap: 8px 20px;
 }
 .help-contact {
   color: var(--lime);
+  min-height: var(--target);
+  font-size: var(--control);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -33,7 +32,7 @@ footer.journal-bar:has(.contact-trigger) {
   scrollbar-gutter: stable;
 }
 #contact-panel {
-  --inset: clamp(22px, 4vw, 42px);
+  --inset: clamp(1.25rem, 4vw, var(--s32));
   --invalid: #903824;
   border: 0;
   width: min(640px, 94vw);
@@ -45,7 +44,7 @@ footer.journal-bar:has(.contact-trigger) {
   border-radius: 10px;
   background: var(--paper);
   color: var(--ink);
-  font: 490 1rem/1.4 var(--sans);
+  font: 490 var(--body)/1.4 var(--sans);
   letter-spacing: -0.012em;
   overflow: auto;
   overscroll-behavior: contain;
@@ -58,7 +57,7 @@ footer.journal-bar:has(.contact-trigger) {
   -webkit-backdrop-filter: blur(5px);
 }
 #contact-panel[open] {
-  animation: letter-in 0.45s var(--ease) both;
+  animation: letter-in var(--glide) var(--ease) both;
 }
 #contact-panel[open]::backdrop {
   animation: letter-dim 0.3s ease both;
@@ -101,7 +100,7 @@ footer.journal-bar:has(.contact-trigger) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(23px, 3.5vw, 37px) var(--inset) clamp(24px, 3.5vw, 37px);
+  padding: var(--item-gap) var(--inset);
   color: var(--paper);
   background: var(--forest);
 }
@@ -121,7 +120,6 @@ footer.journal-bar:has(.contact-trigger) {
   opacity: 0.23;
 }
 #contact-panel .eyebrow {
-  font-size: clamp(0.63rem, 2.6vw, 0.73rem);
   color: var(--lime);
   gap: 0.9em;
   padding-right: 40px;
@@ -129,7 +127,7 @@ footer.journal-bar:has(.contact-trigger) {
 #contact-title {
   margin-top: 0.31em;
   color: var(--paper);
-  font: 400 clamp(2.3rem, 10.9vw, 4.55rem) / 1.08 var(--display);
+  font: var(--display-weight) var(--dialog-title) / 1.08 var(--display);
   letter-spacing: -0.012em;
   text-transform: uppercase;
 }
@@ -140,13 +138,13 @@ footer.journal-bar:has(.contact-trigger) {
   position: absolute;
   top: clamp(10px, 3vw, 22px);
   right: clamp(12px, 3.3vw, 25px);
-  width: 44px;
-  height: 44px;
+  width: var(--target);
+  height: var(--target);
   border-color: var(--line);
   transition:
     transform 0.35s var(--ease),
-    background-color 0.3s,
-    color 0.3s;
+    background-color var(--quick),
+    color var(--quick);
 }
 .letter-close:is(:hover, :focus-visible) {
   background: var(--lime);
@@ -156,7 +154,7 @@ footer.journal-bar:has(.contact-trigger) {
 }
 .letter-form,
 .letter-receipt {
-  padding: clamp(24px, 3.5vw, 36px) var(--inset);
+  padding: var(--item-gap) var(--inset);
 }
 .letter-form fieldset {
   border: 0;
@@ -167,7 +165,7 @@ footer.journal-bar:has(.contact-trigger) {
 .letter-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 26px) 26px;
+  gap: 20px 24px;
 }
 .letter-field {
   display: block;
@@ -179,7 +177,7 @@ footer.journal-bar:has(.contact-trigger) {
 .letter-field span {
   display: block;
   color: var(--moss);
-  font: 745 0.725rem/1.25 var(--sans);
+  font: 745 var(--caption)/1.25 var(--sans);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   transition:
@@ -194,12 +192,12 @@ footer.journal-bar:has(.contact-trigger) {
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 44px;
-  margin-top: 3px;
+  min-height: var(--target);
+  margin-top: var(--s4);
   border: 0;
   border-radius: 0;
   padding: 9px 0 11px;
-  font: 510 1rem/1.45 var(--sans);
+  font: 510 var(--field)/1.45 var(--sans);
   letter-spacing: -0.012em;
   color: var(--ink);
   background: transparent;
@@ -221,9 +219,15 @@ footer.journal-bar:has(.contact-trigger) {
 }
 .letter-field textarea[name='subject'] {
   resize: none;
-  min-height: 44px;
+  min-height: var(--target);
   max-height: 7em;
   field-sizing: content;
+}
+/* Leave room for a wrapped article title when the browser cannot autosize it. */
+@supports not (field-sizing: content) {
+  .letter-field textarea[name='subject']:not(:empty) {
+    min-height: calc(2lh + 20px);
+  }
 }
 .letter-field :is(input, textarea):focus {
   background-size: 100% 4px;
@@ -237,7 +241,7 @@ footer.journal-bar:has(.contact-trigger) {
 .letter-status {
   display: block;
   color: var(--invalid);
-  font-size: 0.84rem;
+  font-size: var(--control);
   font-weight: 580;
   line-height: 1.4;
   margin-top: 0.52em;
@@ -257,7 +261,7 @@ footer.journal-bar:has(.contact-trigger) {
   margin-top: clamp(24px, 3vw, 32px);
 }
 .letter-note {
-  font-size: 0.82rem;
+  font-size: var(--control);
   color: var(--moss);
   letter-spacing: -0.006em;
 }
@@ -272,7 +276,7 @@ footer.journal-bar:has(.contact-trigger) {
   color: var(--paper);
   border-radius: 5px;
   padding: 1.04em 1.45em;
-  font: 780 0.8rem/1.2 var(--sans);
+  font: 780 var(--control)/1.2 var(--sans);
   letter-spacing: 0.055em;
   text-transform: uppercase;
   outline-color: var(--ink);
@@ -333,21 +337,21 @@ footer.journal-bar:has(.contact-trigger) {
   font-size: 1.8rem;
 }
 .letter-receipt h3 {
-  font-size: clamp(1.8rem, 6vw, 2.45rem);
+  font-size: var(--subheading);
   outline: none;
 }
 .letter-receipt p {
   margin: 0.6em 0 1.7em;
   color: var(--moss);
 }
-@media (max-width: 560px) {
+@media (--bp-phone) {
   .letter-fields {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 16px;
   }
   .letter-actions {
     flex-direction: column;
-    gap: 12px;
+    gap: var(--s12);
   }
   .letter-send {
     width: 100%;
@@ -359,7 +363,7 @@ footer.journal-bar:has(.contact-trigger) {
     padding-block: 22px;
   }
   .letter-note {
-    font-size: 0.75rem;
+    font-size: var(--caption);
   }
 }
 @media (max-height: 690px) {
@@ -369,9 +373,6 @@ footer.journal-bar:has(.contact-trigger) {
   }
   .letter-head {
     padding-block: 18px;
-  }
-  #contact-title {
-    font-size: clamp(2rem, 9.8vw, 3.1rem);
   }
   .letter-close {
     top: 6px;
@@ -394,7 +395,7 @@ footer.journal-bar:has(.contact-trigger) {
     min-height: 46px;
   }
 }
-@media (max-height: 590px) and (max-width: 560px) {
+@media (max-height: 590px) and (--bp-phone) {
   .letter-actions {
     gap: 6px;
     margin-top: 14px;

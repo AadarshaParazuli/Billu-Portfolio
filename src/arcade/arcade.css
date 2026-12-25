@@ -15,7 +15,7 @@
   mix-blend-mode: screen;
 }
 .arcade > * {
-  max-width: 1820px;
+  max-width: var(--measure);
   margin-inline: auto;
 }
 .arc-bar,
@@ -24,16 +24,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: var(--s16);
 }
 .arc-bar {
-  padding: clamp(21px, 2.5vw, 58px) 0;
+  padding: var(--item-gap) 0;
   border-bottom: 1px solid var(--line);
 }
 .arcade footer {
-  padding: 2.6rem 0 3.5rem;
+  padding: var(--s40) 0 var(--s48);
   border-top: 1px solid var(--line);
-  font-size: clamp(0.8rem, 1vw, 1.1rem);
+  font-size: var(--control);
   color: var(--sage);
 }
 .back,
@@ -44,24 +44,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.9em;
-  font: 760 clamp(0.73rem, 0.9vw, 1.3rem) / 1.15 var(--sans);
+  font: var(--bold) var(--control) / 1.2 var(--sans);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-stretch: 94%;
   transition:
-    color 0.3s,
+    color var(--quick),
     translate 0.5s var(--ease);
 }
 .back,
 .expand {
-  min-height: 44px;
+  min-height: var(--target);
 }
 .back .icon,
 .expand .icon {
   width: 1.6em;
   height: 1.6em;
   color: var(--lime);
-  transition: transform 0.45s var(--ease);
+  transition: transform var(--glide) var(--ease);
 }
 .back:is(:hover, :focus-visible),
 .expand:is(:hover, :focus-visible) {
@@ -75,11 +75,11 @@
   justify-content: space-between;
   align-items: center;
   position: relative;
-  padding: clamp(42px, 4.4vw, 100px) 0 clamp(46px, 4.85vw, 104px);
+  padding: var(--block-gap) 0;
 }
 .marquee h1 {
   position: relative;
-  font-size: min(13.65vw, 278px);
+  font-size: var(--heading);
   white-space: nowrap;
   line-height: 1.04;
   letter-spacing: -0.022em;
@@ -106,15 +106,15 @@
 }
 .marquee p {
   max-width: 47ch;
-  margin-top: 1.25vw;
-  font-size: clamp(1rem, 1.52vw, 2.1rem);
+  margin-top: 1rem;
+  font-size: var(--lead);
   color: var(--cream);
   letter-spacing: -0.026em;
 }
 .sprite {
   position: relative;
   isolation: isolate;
-  width: min(22vw, 448px);
+  width: min(16vw, 14rem);
   display: grid;
   place-items: center;
   align-self: stretch;
@@ -184,8 +184,8 @@
 .rack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(44px, 5.3vw, 120px) clamp(20px, 3.9vw, 76px);
-  margin-bottom: clamp(60px, 7vw, 160px);
+  gap: var(--block-gap) var(--grid-gap);
+  margin-bottom: var(--space);
 }
 .game a {
   display: block;
@@ -222,7 +222,7 @@
 }
 .start-disc {
   pointer-events: none;
-  width: clamp(54px, 5vw, 95px);
+  width: clamp(48px, 4.25vw, 66px);
   aspect-ratio: 1;
   border-radius: 100%;
   display: grid;
@@ -251,10 +251,10 @@
 }
 .game-info {
   position: relative;
-  padding-top: clamp(16px, 1.6vw, 36px);
+  padding-top: var(--item-gap);
 }
 .feature .game-info {
-  padding: clamp(22px, 3.3vw, 64px);
+  padding: clamp(var(--s24), 3vw, var(--s40));
 }
 .game-meta {
   display: flex;
@@ -272,16 +272,16 @@
 }
 .game h2 {
   margin: 0.35em 0 0.28em;
-  font-size: clamp(2.35rem, 4vw, 5.7rem);
+  font-size: var(--subheading);
 }
 .feature h2 {
-  font-size: clamp(3.45rem, 5.3vw, 7.3rem);
+  font-size: var(--heading);
 }
 .game p {
   max-width: 42ch;
   color: var(--chalk);
-  font-size: clamp(0.97rem, 1.22vw, 1.7rem);
-  line-height: 1.51;
+  font-size: var(--body);
+  line-height: var(--body-leading);
   letter-spacing: -0.012em;
 }
 .feature p {
@@ -291,7 +291,7 @@
   gap: 0.7em;
   color: var(--lime);
   padding: 0.9em 0;
-  min-height: 44px;
+  min-height: var(--target);
   border-bottom: 1px solid var(--moss);
   margin-top: 1.25em;
   transition:
@@ -302,7 +302,7 @@
 .launch .icon {
   width: 1em;
   height: 1em;
-  transition: transform 0.45s var(--ease);
+  transition: transform var(--glide) var(--ease);
 }
 .launch .out {
   margin-left: 1.4em;
@@ -344,11 +344,13 @@ html:has(.player) {
   border-bottom: 1px solid var(--line);
 }
 .game-bar h1 {
-  font-size: clamp(1.3rem, 2.3vw, 2.9rem);
+  font-size: var(--subheading);
   text-align: center;
 }
 .expand {
   justify-self: end;
+  min-width: var(--target);
+  justify-content: center;
 }
 .player main {
   flex: 1;
@@ -383,7 +385,7 @@ html:has(.player) {
 .problem {
   z-index: 1;
   background: var(--forest);
-  gap: 1rem;
+  gap: var(--s16);
   text-align: center;
   padding: 15px;
 }
@@ -400,12 +402,23 @@ html:has(.player) {
   }
 }
 .problem h2 {
-  font-size: clamp(2rem, 4vw, 5rem);
+  font-size: var(--subheading);
+}
+.problem {
+  overflow: auto;
+  justify-content: safe center;
+  gap: min(1rem, 1.6svh);
 }
 .problem a,
 .stage noscript {
   color: var(--lime);
   text-decoration: underline;
+  font-size: var(--control);
+}
+.problem a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
 }
 .stage noscript {
   position: absolute;
@@ -423,7 +436,7 @@ html:has(.player) {
   display: flex;
   cursor: pointer;
   justify-content: space-between;
-  min-height: 44px;
+  min-height: var(--target);
   color: var(--lime);
 }
 .help summary::-webkit-details-marker {
@@ -433,9 +446,9 @@ html:has(.player) {
   transform: rotate(45deg);
 }
 .help p {
-  max-width: 110ch;
+  max-width: 82ch;
   line-height: 1.52;
-  font-size: clamp(0.9rem, 1.02vw, 1.25rem);
+  font-size: var(--body);
   padding: 0 0 1.1em;
   color: var(--paper);
 }
@@ -453,12 +466,9 @@ html:has(.player) {
   padding: 0.7em;
   border: 1px solid var(--line);
 }
-@media (max-width: 920px) {
+@media (--bp-tablet) {
   .feature a {
     grid-template-columns: 55% 45%;
-  }
-  .feature h2 {
-    font-size: 5.8vw;
   }
   .feature .game-info {
     padding: 2.5vw;
@@ -469,19 +479,12 @@ html:has(.player) {
   .feature .cover {
     margin-left: 2.5vw;
   }
-  .game p {
-    font-size: 0.94rem;
-  }
 }
-@media (max-width: 760px) {
+@media (--bp-collection) {
   .marquee {
-    padding: 42px 0 36px;
-  }
-  .marquee h1 {
-    font-size: 13.28vw;
+    padding: var(--s40) 0 var(--s32);
   }
   .marquee p {
-    font-size: 1rem;
     margin-top: 20px;
     max-width: 74vw;
     line-height: 1.45;
@@ -501,7 +504,7 @@ html:has(.player) {
     display: block;
   }
   .game + .game {
-    margin-top: 3.1rem;
+    margin-top: var(--s48);
   }
   .feature .cover {
     margin-left: 0;
@@ -510,14 +513,10 @@ html:has(.player) {
     display: block;
   }
   .feature .game-info {
-    padding: 1.45rem;
+    padding: var(--s24);
   }
   .feature h2 br {
     display: none;
-  }
-  .feature h2,
-  .game h2 {
-    font-size: clamp(2.1rem, 9.3vw, 3.9rem);
   }
   .arcade footer {
     align-items: start;
@@ -526,39 +525,26 @@ html:has(.player) {
   .arc-bar {
     padding: 14px 0;
   }
-  .back,
-  .expand {
-    font-size: 0.69rem;
-  }
   .game-bar {
     padding: 6px 4vw;
     gap: 10px;
   }
   .game-bar h1 {
-    font-size: clamp(1.05rem, 4.7vw, 1.52rem);
+    font-size: var(--lead);
   }
   .expand span {
     display: none;
   }
-  .game-bar .back span {
-    font-size: 0.65rem;
-  }
   .game-bar .back b {
     display: none;
-  }
-  .help p {
-    font-size: 0.86rem;
   }
 }
 @media (max-height: 500px) {
   .game-bar {
     padding-block: 0;
   }
-  .game-bar h1 {
-    font-size: 1.25rem;
-  }
   .help summary {
-    min-height: 36px;
+    min-height: var(--target);
   }
   .help[open] p {
     position: absolute;
@@ -585,7 +571,7 @@ html:has(.player) {
   background: var(--forest);
   color: var(--paper);
   border-radius: 0 0 6px 6px;
-  height: 34px;
+  height: var(--target);
   width: 48px;
 }
 .stage:fullscreen .shrink:is(:hover, :focus-visible) {
@@ -600,17 +586,19 @@ html:has(.player) {
 }
 @media (min-width: 1000px) and (min-aspect-ratio: 3/2) {
   .marquee {
-    padding-block: 3vw;
+    padding-block: var(--block-gap);
   }
   .arc-bar {
-    padding-block: 1.6vw;
+    padding-block: var(--item-gap);
   }
   .feature .game-info {
-    padding-block: 1.8vw;
+    padding-block: var(--item-gap);
   }
 }
 @media (max-width: 350px) {
-  .arcade .back {
+  .arcade .back,
+  .game-bar .back {
     letter-spacing: 0.012em;
+    gap: 0.5em;
   }
 }

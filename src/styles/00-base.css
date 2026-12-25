@@ -39,12 +39,65 @@
   --sans: 'Mona Sans', Arial, sans-serif;
   --display: Anton, Impact, 'Arial Narrow', sans-serif;
   --serif: 'Bodoni Moda', Georgia, serif;
-  --gutter: 5.35vw;
-  --edge: clamp(23px, 3.2vw, 78px);
-  --space: clamp(80px, 10vw, 240px);
+  /* Eight-pixel rhythm, with half steps for small controls. */
+  --s4: 0.25rem;
+  --s8: 0.5rem;
+  --s12: 0.75rem;
+  --s16: 1rem;
+  --s24: 1.5rem;
+  --s32: 2rem;
+  --s40: 2.5rem;
+  --s48: 3rem;
+  --s64: 4rem;
+  --s80: 5rem;
+  --s96: 6rem;
+  --measure: 92rem;
+  --prose-width: 41rem;
+  --paragraph-width: 62ch;
+  --gutter: max(5.35vw, (100vw - var(--measure)) / 2);
+  --edge: clamp(var(--s16), 3svh, var(--s32));
+  --space: clamp(var(--s48), 2rem + 4vw, var(--s96));
+  --block-gap: clamp(var(--s32), 1.5rem + 1.65vw, var(--s48));
+  --item-gap: clamp(var(--s16), 0.75rem + 0.9vw, var(--s24));
+  --grid-gap: clamp(var(--s16), 2vw, var(--s24));
+  --target: 44px;
+  --mark: clamp(var(--target), 3.5vw, 50px);
+  --quick: 0.3s;
+  --glide: 0.45s;
+  --reveal: 0.9s;
   --ease: cubic-bezier(0.18, 0.76, 0.22, 1);
-  --small: clamp(0.7rem, 0.85vw, 1rem);
-  --body: clamp(1rem, 1.31vw, 1.5rem);
+  --regular: 480;
+  --bold: 750;
+  --display-weight: 400;
+  --display-leading: 1.06;
+  --heading-leading: 1.16;
+  --body-leading: 1.6;
+  --reading-leading: 1.68;
+  --display-tracking: -0.012em;
+  --heading-tracking: -0.035em;
+  --label-tracking: 0.065em;
+
+  /* A step grows from 0 to 1 CSS pixel across the 390–1440px range at 16px/rem.
+     Each role starts at its mobile size and adds the difference to its desktop size. */
+  --type-step: calc(clamp(0rem, 100vw - 24.375rem, 65.625rem) / 1050);
+  --subtitle: calc(1rem + 4 * var(--type-step));
+  --intro-title: calc(2rem + 32 * var(--type-step));
+  --gallery-title: calc(2.5rem + 56 * var(--type-step));
+  --heading: calc(2rem + 24 * var(--type-step));
+  --subheading: calc(1.25rem + 4 * var(--type-step));
+  --quote: calc(1.75rem + 20 * var(--type-step));
+  --lead: calc(1rem + 2 * var(--type-step));
+  --body: 1rem;
+  --reading: calc(1.0625rem + var(--type-step));
+  --caption: 0.75rem;
+  --control: 0.875rem;
+  --field: 1rem;
+  --small: var(--caption);
+  --card-title: calc(1.125rem + 3 * var(--type-step));
+  --feature-title: calc(1.5rem + 12 * var(--type-step));
+  --dialog-title: calc(1.875rem + 10 * var(--type-step));
+  --priority-number: calc(1.875rem + 10 * var(--type-step));
+  --year: clamp(5rem, 11.6vw, 10.5rem);
   scroll-behavior: smooth;
   scroll-padding-top: 0;
   background: var(--forest);
@@ -71,23 +124,31 @@ figure {
 }
 body {
   font-size: var(--body);
-  font-weight: 480;
+  font-weight: var(--regular);
+  font-kerning: normal;
   letter-spacing: -0.012em;
   font-synthesis: none;
-  line-height: 1.6;
+  line-height: var(--body-leading);
 }
 h1,
 h2 {
-  font: 400 clamp(3.5rem, 8.1vw, 15rem) / 0.99 var(--display);
+  font: var(--display-weight) var(--heading) / var(--display-leading) var(--display);
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: var(--subheading);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 h3,
 strong {
   font-family: var(--sans);
-  font-weight: 750;
-  letter-spacing: -0.037em;
-  line-height: 1.04;
+  font-weight: var(--bold);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--heading-leading);
   font-stretch: 91%;
 }
 em {
@@ -135,7 +196,7 @@ svg {
 .circle {
   border: 1px solid currentColor;
   border-radius: 50%;
-  width: clamp(44px, 3.65vw, 72px);
+  width: clamp(var(--target), 3.5vw, 50px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -150,7 +211,7 @@ svg {
   color: var(--forest);
 }
 .site-mark {
-  width: clamp(44px, 3.7vw, 68px);
+  width: var(--mark);
   height: auto;
   aspect-ratio: 1;
   overflow: hidden;
@@ -158,15 +219,14 @@ svg {
 .kicker,
 .chapter,
 .meta,
-.hero-foot,
 figcaption,
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 1em;
-  font: 750 var(--small) / 1.35 var(--sans);
+  font: var(--bold) var(--small) / 1.35 var(--sans);
   font-stretch: 96%;
-  letter-spacing: 0.075em;
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 .slashes {
@@ -198,10 +258,10 @@ figcaption,
 [hidden] {
   display: none !important;
 }
-@media (max-width: 700px) {
+@media (--bp-mobile) {
   :root {
-    --gutter: 6vw;
-    --edge: 6vw;
+    --gutter: clamp(1.25rem, 5.65vw, var(--s24));
+    --edge: clamp(var(--s12), 2dvh, var(--s24));
   }
 }
 body::after {
@@ -216,7 +276,7 @@ body::after {
   transition: transform 0.34s var(--ease);
 }
 body.arriving:not(.departing)::after {
-  animation: unveil 0.45s var(--ease) both;
+  animation: unveil var(--glide) var(--ease) both;
   transform: translateY(0);
 }
 body.departing::after {

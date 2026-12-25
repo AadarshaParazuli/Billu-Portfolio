@@ -9,8 +9,9 @@ function mountStory() {
   const frames = one('.frames'),
     atmosphere = one('.atmosphere')
   const phrase = one('.philosophy blockquote')
+  const about = one('.about')
   const stages = all('.about,.priorities,.journey,.business,.markets,.philosophy,.now,.insights,.bookshelf,.socials,.contact')
-  const mobile = matchMedia('(max-width:700px)')
+  const mobile = matchMedia('(--bp-mobile)')
   let step = -1
   let frame = 0
   const visible = new Set()
@@ -229,7 +230,7 @@ function mountStory() {
         const amount = clamp((height - rect.top) / (height * 0.73))
         const arch = Math.sin(Math.PI * amount)
         element.style.setProperty('--roll', arch.toFixed(3))
-        if (element.matches('.about')) hero.style.setProperty('--pass', amount.toFixed(3))
+        if (element === about) hero.style.setProperty('--pass', amount.toFixed(3))
       } else if (element === frames)
         atmosphere.style.setProperty('--shift', clamp((height * 0.4 - rect.top) / rect.height))
       else if (element === phrase) {
@@ -277,7 +278,11 @@ function mountStory() {
   addEventListener('scroll', schedule, { passive: true })
   addEventListener('resize', schedule)
   all('details').forEach((d) => d.addEventListener('toggle', schedule))
+  // Recheck the active rows and masks after late font or image layout changes.
   document.fonts?.ready.then(schedule)
+  document.addEventListener('load', (event) => {
+    if (event.target instanceof HTMLImageElement) schedule()
+  }, true)
   addEventListener('pagehide', () => {
     for (const a of animated) a.cancel()
     cancelAnimationFrame(frame)

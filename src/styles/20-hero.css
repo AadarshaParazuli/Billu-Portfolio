@@ -46,7 +46,7 @@
   mask-image: linear-gradient(to right, transparent 7%, black 39%);
 }
 .hero-copy {
-  padding: 0 0 0 var(--gutter);
+  padding: 0 0 0 var(--cover-gutter);
   position: relative;
   z-index: 2;
   pointer-events: none;
@@ -70,28 +70,30 @@
   color: var(--ink);
   margin-right: 0.45em;
 }
-h1 {
+.hero h1 {
   position: relative;
   z-index: 0;
-  font-size: 11.1vw;
-  line-height: 0.99;
+  font: 400 11.1vw / 0.99 var(--display);
+  text-transform: uppercase;
+  text-wrap: wrap;
+  overflow-wrap: normal;
   letter-spacing: -0.014em;
   margin: 1.65vw 0 2vw -0.026em;
 }
-h1 span {
+.hero h1 span {
   display: block;
   overflow: hidden;
   padding: 0.033em 0.06em;
   margin: -0.066em -0.06em 0;
 }
-h1 b {
+.hero h1 b {
   display: block;
   font-weight: inherit;
 }
-h1 span:first-child b::first-letter {
+.hero h1 span:first-child b::first-letter {
   letter-spacing: 0.012em;
 }
-h1::after {
+.hero h1::after {
   content: '';
   position: absolute;
   bottom: -0.01em;
@@ -119,7 +121,7 @@ h1::after {
     3% 62%
   );
 }
-.opening h1::after {
+.opening .hero h1::after {
   animation: stroke 0.7s calc(var(--handoff) + 0.57s) var(--ease) both;
   transform-origin: left;
 }
@@ -227,11 +229,16 @@ h1::after {
   clip-path: none;
 }
 .hero-foot {
+  display: flex;
+  gap: 1em;
+  font: 750 clamp(0.7rem, 0.85vw, 1rem) / 1.35 var(--sans);
+  font-stretch: 96%;
+  text-transform: uppercase;
   position: absolute;
   z-index: 3;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: var(--edge);
+  left: var(--cover-gutter);
+  right: var(--cover-gutter);
+  bottom: var(--cover-edge);
   align-items: center;
   justify-content: space-between;
   pointer-events: none;
@@ -244,6 +251,9 @@ h1::after {
   gap: 1.35em;
   letter-spacing: inherit;
   text-transform: inherit;
+}
+.hero-foot .circle {
+  width: clamp(44px, 3.65vw, 72px);
 }
 .hero-foot .icon {
   width: 1.75em;
@@ -293,10 +303,10 @@ h1::after {
   border-color: var(--paper);
   color: var(--ink);
 }
-.opening h1 b {
+.opening .hero h1 b {
   animation: arrive 0.94s calc(var(--handoff) + 0.08s) var(--ease) both;
 }
-.opening h1 span + span b {
+.opening .hero h1 span + span b {
   animation-delay: calc(var(--handoff) + 0.17s);
 }
 .opening .portrait {
@@ -345,7 +355,7 @@ h1::after {
   .hero .kicker {
     font-size: clamp(0.6rem, 2.55vw, 1rem);
   }
-  h1 {
+  .hero h1 {
     font-size: 17.35vw;
     margin: 4vw 0 4.5vw;
   }

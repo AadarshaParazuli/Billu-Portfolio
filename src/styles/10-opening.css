@@ -16,7 +16,7 @@
   animation: lift-cover 0.62s var(--handoff) cubic-bezier(0.72, 0, 0.18, 1) both;
 }
 .intro-brand {
-  width: min(clamp(128px, 16vw, 216px), 40svh);
+  width: min(clamp(112px, 11vw, 160px), 40svh);
   height: auto;
   animation:
     settle-mark 0.88s var(--ease) both,
@@ -94,14 +94,33 @@
     opacity: 1;
   }
 }
+
+/* The published opening and navigation share their own measurements.
+   Keep these viewport breakpoints independent of the editorial sections. */
+.hero,
 .bar {
+  --cover-gutter: 5.35vw;
+  --cover-edge: clamp(23px, 3.2vw, 78px);
+  font: 480 clamp(1rem, 1.31vw, 1.5rem) / 1.6 var(--sans);
+  font-kerning: auto;
+  letter-spacing: -0.012em;
+}
+@media (max-width: 700px) {
+  .hero,
+  .bar {
+    --cover-gutter: 6vw;
+    --cover-edge: 6vw;
+  }
+}
+.bar {
+  --mark: clamp(44px, 3.7vw, 68px);
   position: absolute;
   inset: 0 0 auto;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--edge) var(--gutter);
+  padding: var(--cover-edge) var(--cover-gutter);
   color: var(--ink);
   transition:
     transform 0.45s var(--ease),
@@ -217,6 +236,13 @@
 .bar.fixed .links {
   font-size: 0.88rem;
 }
+@media (min-width: 901px) and (max-width: 1120px) {
+  .bar .links,
+  .bar.fixed .links {
+    gap: 1.55vw;
+    font-size: clamp(0.72rem, 1.27vw, 0.82rem);
+  }
+}
 /* Keep the expanded navigation clear of the logo above the compact layout. */
 @media (min-width: 1121px) and (max-width: 1280px) {
   .bar .links {
@@ -234,7 +260,7 @@
   left: 0;
   right: 0;
   background: var(--forest);
-  padding: 1rem var(--gutter) 6vh;
+  padding: 1rem var(--cover-gutter) 6vh;
   overflow: auto;
   max-height: calc(100dvh - 66px);
   display: grid;
@@ -272,7 +298,7 @@
     display: flex;
   }
   .bar {
-    padding-block: calc(var(--edge) - 6px);
+    padding-block: calc(var(--cover-edge) - 6px);
   }
   html:not(.menu-on) .bar {
     position: static;

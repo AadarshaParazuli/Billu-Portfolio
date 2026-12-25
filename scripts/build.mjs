@@ -5,6 +5,7 @@ import { site, cover } from '../src/blog/articles.mjs'
 import { highlights, discovery, feedPanel } from '../src/blog/views.mjs'
 import { buildArcade } from './arcade.mjs'
 import { createHash } from 'node:crypto'
+import { posix } from 'node:path'
 import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs'
 import { person, socials } from '../src/content/profile.mjs'
 import { games } from '../src/content/games.mjs'
@@ -14,6 +15,7 @@ import { heroSrc, header, home } from '../src/sections/home.mjs'
 import { story } from '../src/sections/story.mjs'
 import { focus } from '../src/sections/focus.mjs'
 import { closing } from '../src/sections/closing.mjs'
+import { expandBreakpoints } from '../src/breakpoints.mjs'
 
 mkdirSync('dist', { recursive: true })
 cpSync('assets', 'dist/assets', { recursive: true })
@@ -73,6 +75,7 @@ ${discovery('./')}
 <meta name="twitter:description" content="${description}">
 ${faviconLink('./')}
 <link rel="preload" href="./assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 ${heroSrc.map((src) => `<link rel="preload" as="image" fetchpriority="high" ${src.replace('src=', 'href=').replace('srcset=', 'imagesrcset=').replace('sizes=', 'imagesizes=')}>`).join('\n')}
 <link rel="stylesheet" href="./site.css">
 ${contactAssets('./')}
@@ -109,9 +112,16 @@ ${contactDialog()}
 buildArcade()
 
 // Scope cache keys to the generated portfolio bundles, leaving game files untouched.
-const bundles = ['site.css', 'site.js', 'journal.css', 'bookshelf.css', 'arcade.css']
+const bundles = [
+  'site.css', 'site.js', 'journal.css', 'bookshelf.css', 'arcade.css',
+  'contact.css', 'rss/preview.css', 'arcade.js',
+]
 const versions = new Map(bundles.map((name) => {
-  const hash = createHash('sha256').update(readFileSync('dist/' + name)).digest('hex')
+  const path = 'dist/' + name
+  const source = readFileSync(path, 'utf8')
+  const bundle = expandBreakpoints(source)
+  if (bundle !== source) writeFileSync(path, bundle)
+  const hash = createHash('sha256').update(bundle).digest('hex')
   return [name, hash.slice(0, 12)]
 }))
 const pages = [
@@ -122,8 +132,10 @@ const pages = [
 for (const page of pages) {
   const path = 'dist/' + page
   const html = readFileSync(path, 'utf8')
-  const versioned = html.replace(/(?:href|src)="(?:\.\.?\/)+([\w.-]+)(?=")/g,
-    (attr, name) => versions.has(name) ? attr + '?v=' + versions.get(name) : attr)
+  const versioned = html.replace(/(?:href|src)="((?:\.\.?\/)+[\w.-]+)(?=")/g, (attr, url) => {
+    const version = versions.get(posix.join(posix.dirname(page), url))
+    return version ? attr + '?v=' + version : attr
+  })
   writeFileSync(path, versioned)
 }
 console.log('Built personal site and arcade')

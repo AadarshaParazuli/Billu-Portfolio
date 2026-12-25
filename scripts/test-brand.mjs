@@ -22,6 +22,7 @@ const pages = [
 ]
 for (const path of pages) {
   const page = read(path)
+  if (path === 'rss/index.html') assert.match(page, /preview\.css\?v=[a-f0-9]{12}"/)
   assert.match(page, /href="(?:\.\.?\/)+(?:site|bookshelf|journal|arcade)\.css\?v=[a-f0-9]{12}"/, path)
   if (path === 'index.html') assert.match(page, /src="\.\/site\.js\?v=[a-f0-9]{12}"/)
   const href = page.match(/<link rel="icon"[^>]*href="([^"?]+)/)?.[1]

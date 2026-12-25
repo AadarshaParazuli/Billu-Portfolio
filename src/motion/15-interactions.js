@@ -26,7 +26,7 @@ function categories(container) {
     if (group.id === 'journey') one('.echo', group).style.setProperty('--choice', String(i))
     else one('.orbit', group).style.setProperty('--choice', String(i))
   }
-  const narrow = matchMedia('(max-width:700px)')
+  const narrow = matchMedia('(--bp-mobile)')
   function orientation() {
     tabs.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical')
   }
